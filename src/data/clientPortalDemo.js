@@ -5,7 +5,7 @@
  * quotation shared, a booked project, and one journey that is no longer active.
  *
  * Only what a customer may see is here: their requirement, where the journey stands, their next
- * meeting or visit, the land KENNIX found and the shared quotation. Internal notes, the call
+ * meeting or visit, the land KENNIX found and the shared quotation with the architect's attachment. Internal notes, the call
  * feedback thread, team owners, agents and asking prices are never sent to the Client Portal.
  */
 
@@ -99,7 +99,7 @@ export const demoCustomers = [
         },
         meeting: { at: ist('2026-10-15', '11:30'), done: true },
         siteVisit: { at: ist('2026-10-20', '11:00'), done: true },
-        quotation: { amount: 18500000, sharedAt: ist('2026-10-29', '16:00') },
+        quotation: { number: 'QT-000205', amount: 18500000, sharedAt: ist('2026-10-29', '16:00'), fileName: 'QT-000205.pdf' },
       },
     ],
   },
@@ -118,7 +118,7 @@ export const demoCustomers = [
         },
         meeting: { at: ist('2026-10-08', '11:00'), done: true },
         siteVisit: { at: ist('2026-10-11', '11:00'), done: true },
-        quotation: { amount: 24500000, sharedAt: ist('2026-10-16', '15:00') },
+        quotation: { number: 'QT-000196', amount: 24500000, sharedAt: ist('2026-10-16', '15:00'), fileName: 'QT-000196.pdf' },
         project: {
           reference: 'KX-PR-2026-000196',
           name: 'Kaur Residence, Sector 70',
