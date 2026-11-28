@@ -430,8 +430,14 @@ function QuotationCard({ quotation }) {
       {quotation ? (
         <>
           <p className="mt-3 font-serif text-3xl font-bold">{crore(quotation.amount)}</p>
-          <p className="mt-1 text-[11px]">Shared on {dateOnly(quotation.sharedAt)}</p>
-          <p className="mt-3 text-[11px] leading-5 opacity-80">This is the architect's estimate. The final price can vary by up to 20% either way once the design is final.</p>
+          <p className="mt-1 text-[11px]">{quotation.number ? `${quotation.number} · ` : ''}Shared on {dateOnly(quotation.sharedAt)}</p>
+          {quotation.fileName && (
+            <div className="mt-3 flex items-center justify-between gap-3 rounded-lg border border-current/20 bg-black/10 px-3 py-2.5 text-xs">
+              <span className="flex min-w-0 items-center gap-2"><FileText className="h-4 w-4 shrink-0" /><span className="break-all">{quotation.fileName}</span></span>
+              <span className="shrink-0 text-[10px] opacity-70">Download in the live portal</span>
+            </div>
+          )}
+          <p className="mt-3 text-[11px] leading-5 opacity-80">This is the architect's detailed quotation. The final price can vary by up to 20% either way once the design is final.</p>
         </>
       ) : (
         <p className="mt-3 text-sm leading-6">Our architect is preparing your estimate. Your consultant will share it with you on WhatsApp.</p>
