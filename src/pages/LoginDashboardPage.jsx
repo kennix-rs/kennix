@@ -16,7 +16,7 @@ import {
   MapPin,
   ShieldCheck,
 } from 'lucide-react';
-import { clientPortalService } from '../services/clientPortalService';
+import { clientPortalService } from '../services/portal';
 import { PROGRESS_STEPS } from '../data/clientPortalDemo';
 
 const service = clientPortalService;

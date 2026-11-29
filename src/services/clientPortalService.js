@@ -1,8 +1,8 @@
 /**
  * Client Portal sign-in: a customer enters the email KENNIX has on file and gets a 6-digit code.
  * There is no password. This preview keeps everything in the browser and shows the code on screen;
- * an API-backed service with the same methods will email the code (kennix-backend, AWS SES) and
- * read the customer's journeys from the backend.
+ * ApiClientPortalService (apiClientPortalService.js, VITE_DATA_MODE=api) has the same methods, emails
+ * the code (kennix-backend, AWS SES) and reads the customer's journeys from the backend.
  *
  * The limits match the agent registration form and are the ones the backend will enforce: a code
  * expires after 10 minutes, a new one can be sent after 30 seconds, at most 3 codes per email in
@@ -126,4 +126,5 @@ export class LocalClientPortalService {
   }
 }
 
-export const clientPortalService = new LocalClientPortalService();
+/** `VITE_DATA_MODE=api` uses the KENNIX backend; anything else keeps the browser preview. */
+export const DATA_MODE = import.meta.env.VITE_DATA_MODE === 'api' ? 'api' : 'local';
