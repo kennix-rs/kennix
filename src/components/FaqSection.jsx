@@ -1,50 +1,32 @@
 import React, { useId, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
 import { Plus } from 'lucide-react';
 import { faqs } from '../data/faqs';
 
-// Accordion of frequently asked questions. The first answer starts open; one opens at a time.
+// Frequently asked questions, the last section of the home page. One answer opens at a time.
 export default function FaqSection({ openCircleModal }) {
   const [openIndex, setOpenIndex] = useState(0);
   const baseId = useId();
 
   return (
-    <section id="faq" className="scroll-mt-16 py-20 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-b border-amber-500/10">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.55 }}
-          className="lg:col-span-4"
-        >
-          <p className="text-xs font-bold text-amber-500 tracking-widest uppercase">FAQs</p>
-          <h2 className="mt-3 text-4xl sm:text-5xl font-serif font-bold text-theme-heading">
-            Frequently Asked Questions
-          </h2>
-          <p className="mt-4 text-sm leading-relaxed text-theme-body">
-            Answers to what people usually ask before starting their KENNIX journey.
+    <section id="faq" className="scroll-mt-20 bg-white px-5 py-24 text-[#0B0A08] sm:px-8 sm:py-32">
+      <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="lg:col-span-4">
+          <h2 className="text-4xl sm:text-5xl">Frequently Asked Questions</h2>
+          <p className="mt-6 max-w-sm text-[17px] leading-relaxed text-[#4A4842]">
+            Still have a question? Send us an enquiry and tell us what you're planning.
           </p>
-          <p className="mt-6 text-sm text-theme-muted">Still have a question?</p>
-          <button
-            type="button"
-            onClick={openCircleModal}
-            className="mt-3 px-6 py-3 rounded-full bg-emerald-800 text-white font-bold text-xs uppercase tracking-wider hover:bg-emerald-700 transition-colors"
-          >
+          <button type="button" onClick={openCircleModal} className="kx-btn kx-btn-ink mt-8">
             Talk to KENNIX
           </button>
-        </motion.div>
+        </div>
 
-        <div className="lg:col-span-8 space-y-3">
+        <div className="border-b border-[#0B0A08]/12 lg:col-span-8">
           {faqs.map(({ question, answer }, index) => {
             const isOpen = openIndex === index;
-            const buttonId = `${baseId}-question-${index}`;
-            const panelId = `${baseId}-answer-${index}`;
+            const buttonId = `${baseId}-q-${index}`;
+            const panelId = `${baseId}-a-${index}`;
             return (
-              <div
-                key={question}
-                className="rounded-2xl glass-card"
-              >
+              <div key={question} className="border-t border-[#0B0A08]/12">
                 <h3>
                   <button
                     type="button"
@@ -52,38 +34,26 @@ export default function FaqSection({ openCircleModal }) {
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     onClick={() => setOpenIndex(isOpen ? -1 : index)}
-                    className="w-full flex items-start justify-between gap-4 p-5 sm:p-6 text-left cursor-pointer"
+                    className="group flex w-full items-start justify-between gap-6 py-6 text-left sm:py-7"
                   >
-                    <span className="flex gap-3 sm:gap-4">
-                      <span aria-hidden="true" className="pt-0.5 text-xs font-bold text-amber-500 tabular-nums">
-                        {String(index + 1).padStart(2, '0')}
-                      </span>
-                      <span className="text-base sm:text-lg font-serif font-bold text-theme-heading">{question}</span>
+                    <span className="font-display text-xl leading-snug sm:text-2xl">{question}</span>
+                    <span className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
+                      isOpen ? 'rotate-45 border-[#C9A55A] bg-[#C9A55A] text-black' : 'border-[#0B0A08]/20 group-hover:border-[#0B0A08]'
+                    }`}>
+                      <Plus aria-hidden="true" className="h-4 w-4" />
                     </span>
-                    <Plus
-                      aria-hidden="true"
-                      className={`mt-1 w-5 h-5 shrink-0 text-amber-500 transition-transform duration-300 ${isOpen ? 'rotate-45' : ''}`}
-                    />
                   </button>
                 </h3>
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      id={panelId}
-                      role="region"
-                      aria-labelledby={buttonId}
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: 'auto', opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3, ease: 'easeOut' }}
-                      className="overflow-hidden"
-                    >
-                      <p className="px-5 sm:px-6 pb-6 pl-12 sm:pl-[3.75rem] text-sm leading-relaxed text-theme-body">
-                        {answer}
-                      </p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                <div
+                  id={panelId}
+                  role="region"
+                  aria-labelledby={buttonId}
+                  className={`grid transition-[grid-template-rows] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
+                >
+                  <div className="overflow-hidden" inert={!isOpen}>
+                    <p className="max-w-[62ch] pb-7 pr-12 text-[17px] leading-[1.75] text-[#4A4842]">{answer}</p>
+                  </div>
+                </div>
               </div>
             );
           })}

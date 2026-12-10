@@ -1,6 +1,5 @@
 import React, { useId, useState } from 'react';
-import { motion } from 'framer-motion';
-import { ChevronDown, Clapperboard, HeartHandshake, House, HouseHeart, Languages, Users } from 'lucide-react';
+import { Clapperboard, HeartHandshake, House, HouseHeart, Users } from 'lucide-react';
 import { conceptVideos, videoLanguages } from '../../data/homeContent';
 
 const icons = {
@@ -16,7 +15,7 @@ const pauseOtherMedia = (active) => {
   });
 };
 
-// "KENNIX Signature Concept Videos": pick a concept, then a language (English by default,
+// "KENNIX Signature Concept Videos": pick a concept, then a language (English first,
 // Hindi, Telugu). A film that isn't ready yet shows "coming soon".
 export default function ConceptVideos() {
   const [activeId, setActiveId] = useState(
@@ -31,7 +30,7 @@ export default function ConceptVideos() {
   const otherLanguages = videoLanguages.filter((item) => item.id !== language && concept.videos[item.id]);
 
   const onTabKeyDown = (event, index) => {
-    const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+    const step = ['ArrowDown', 'ArrowRight'].includes(event.key) ? 1 : ['ArrowUp', 'ArrowLeft'].includes(event.key) ? -1 : 0;
     if (!step) return;
     event.preventDefault();
     const next = conceptVideos[(index + step + conceptVideos.length) % conceptVideos.length];
@@ -40,115 +39,102 @@ export default function ConceptVideos() {
   };
 
   return (
-    <section id="concept-videos" className="scroll-mt-16 bg-[#070A09] px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
+    <section id="concept-videos" className="scroll-mt-20 border-t border-white/10 bg-black px-5 py-24 text-white sm:px-8 sm:py-32">
       <div className="mx-auto max-w-7xl">
-        <p className="text-xs font-bold uppercase tracking-widest text-amber-500">Signature Concept</p>
-        <h2 className="mt-3 text-4xl font-bold text-white sm:text-5xl">KENNIX Signature Concept Videos</h2>
-        <p className="mt-3 max-w-2xl text-sm text-slate-300">
-          Choose a concept to watch its film, in English, Hindi or Telugu.
-        </p>
-
-        <div role="tablist" aria-label="Concepts" className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {conceptVideos.map((item, index) => {
-            const Icon = icons[item.id];
-            const selected = item.id === activeId;
-            return (
-              <motion.button
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <h2 className="max-w-[16ch] text-4xl sm:text-5xl">KENNIX Signature Concept Videos</h2>
+          <div role="radiogroup" aria-label="Film language" className="inline-flex self-start rounded-full border border-white/15 bg-white/[0.04] p-1 lg:self-auto">
+            {videoLanguages.map((item) => (
+              <button
                 key={item.id}
-                id={`${baseId}-tab-${item.id}`}
                 type="button"
-                role="tab"
-                aria-selected={selected}
-                aria-controls={`${baseId}-panel`}
-                tabIndex={selected ? 0 : -1}
-                onClick={() => setActiveId(item.id)}
-                onKeyDown={(event) => onTabKeyDown(event, index)}
-                whileHover={{ y: -4 }}
-                className={`rounded-2xl border p-6 text-left transition-colors sm:p-7 ${
-                  selected
-                    ? 'border-[#D6B56C]/70 bg-[#15191A] shadow-[0_14px_40px_rgba(214,181,108,0.10)]'
-                    : 'border-[#2A2A22] bg-[#111312] hover:border-[#D6B56C]/35'
+                role="radio"
+                aria-checked={item.id === language}
+                onClick={() => setLanguage(item.id)}
+                className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors duration-200 sm:px-5 ${
+                  item.id === language ? 'bg-[#C9A55A] text-black' : 'text-white/70 hover:text-white'
                 }`}
               >
-                <span className={`flex h-12 w-12 items-center justify-center rounded-xl ${selected ? 'bg-[#D6B56C]/15 text-[#E5C77F]' : 'bg-[#0E2C22] text-[#00BC7D]'}`}>
-                  <Icon className="h-6 w-6" />
-                </span>
-                <span className="mt-6 block font-serif text-2xl font-bold text-white">{item.title}</span>
-                <span className="mt-2 block text-sm leading-relaxed text-slate-400">{item.text}</span>
-              </motion.button>
-            );
-          })}
+                {item.label}
+              </button>
+            ))}
+          </div>
         </div>
 
-        <div
-          id={`${baseId}-panel`}
-          role="tabpanel"
-          aria-labelledby={`${baseId}-tab-${activeId}`}
-          className="mx-auto mt-8 max-w-5xl overflow-hidden rounded-3xl border border-[#D6B56C]/20 bg-[#0D100F]"
-        >
-          <div className="flex flex-col gap-3 border-b border-white/10 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-            <p className="font-serif text-2xl font-bold text-white">{concept.title}</p>
-            <label className="relative inline-flex items-center self-start sm:self-auto">
-              <span className="sr-only">Video language</span>
-              <Languages aria-hidden="true" className="pointer-events-none absolute left-3.5 h-4 w-4 text-[#D6B56C]" />
-              <select
-                value={language}
-                onChange={(event) => setLanguage(event.target.value)}
-                className="appearance-none rounded-full border border-[#D6B56C]/40 bg-[#111312] py-2 pl-10 pr-10 text-sm font-semibold text-white outline-none hover:border-[#D6B56C]/70 focus-visible:ring-2 focus-visible:ring-[#D6B56C]/50"
-              >
-                {videoLanguages.map((item) => (
-                  <option key={item.id} value={item.id}>{item.label}</option>
-                ))}
-              </select>
-              <ChevronDown aria-hidden="true" className="pointer-events-none absolute right-3.5 h-4 w-4 text-slate-400" />
-            </label>
+        <div className="mt-12 grid gap-8 lg:grid-cols-12 lg:gap-12">
+          <div role="tablist" aria-label="Concepts" aria-orientation="vertical" className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:col-span-4 lg:grid-cols-1 lg:gap-0 lg:self-center">
+            {conceptVideos.map((item, index) => {
+              const Icon = icons[item.id];
+              const selected = item.id === activeId;
+              return (
+                <button
+                  key={item.id}
+                  id={`${baseId}-tab-${item.id}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  aria-controls={`${baseId}-panel`}
+                  tabIndex={selected ? 0 : -1}
+                  onClick={() => setActiveId(item.id)}
+                  onKeyDown={(event) => onTabKeyDown(event, index)}
+                  className={`group rounded-2xl border px-4 py-4 text-left transition-colors duration-300 lg:rounded-none lg:border-0 lg:border-t lg:px-0 lg:py-6 ${
+                    selected ? 'border-[#C9A55A]/60 bg-white/[0.04] lg:border-[#C9A55A] lg:bg-transparent' : 'border-white/10 lg:border-white/15'
+                  }`}
+                >
+                  <span className="flex items-center gap-3">
+                    <Icon aria-hidden="true" strokeWidth={1.5} className={`h-5 w-5 shrink-0 transition-colors ${selected ? 'text-[#E7C77D]' : 'text-white/45 group-hover:text-white/80'}`} />
+                    <span className={`font-display text-lg leading-tight transition-colors sm:text-xl lg:text-[1.9rem] ${selected ? 'text-white' : 'text-white/55 group-hover:text-white/85'}`}>
+                      {item.title}
+                    </span>
+                  </span>
+                  <span className={`mt-3 hidden text-[15px] leading-relaxed text-white/60 lg:block ${selected ? '' : 'lg:hidden'}`}>{item.text}</span>
+                </button>
+              );
+            })}
           </div>
 
-          {video ? (
-            <video
-              key={`${activeId}-${language}`}
-              controls
-              playsInline
-              preload="metadata"
-              poster={video.poster}
-              onPlay={(event) => pauseOtherMedia(event.currentTarget)}
-              aria-label={`${concept.title} film in ${languageLabel}`}
-              className="aspect-video w-full bg-black object-cover"
-            >
-              <source src={video.src} type="video/mp4" />
-            </video>
-          ) : (
-            <div className="relative flex aspect-video w-full items-center justify-center overflow-hidden bg-black">
-              {cover && (
-                <img src={cover} alt="" className="absolute inset-0 h-full w-full scale-105 object-cover opacity-35 blur-[3px]" />
-              )}
-              <div className="absolute inset-0 bg-black/45" />
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(214,181,108,0.12),transparent_60%)]" />
-              <div className="relative max-w-md px-6 text-center">
-                <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-[#D6B56C]/40 bg-black/50 text-[#E5C77F]">
-                  <Clapperboard className="h-6 w-6" />
-                </span>
-                <p className="mt-5 font-serif text-2xl font-bold text-white sm:text-3xl">Coming soon</p>
-                <p className="mt-2 text-sm text-slate-300">
-                  The {languageLabel} film for {concept.title} is being made.
-                </p>
-                {otherLanguages.length > 0 && (
-                  <div className="mt-5 flex flex-wrap justify-center gap-2">
-                    {otherLanguages.map((item) => (
-                      <button
-                        key={item.id}
-                        type="button"
-                        onClick={() => setLanguage(item.id)}
-                        className="rounded-full bg-[#D6B56C] px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#12130F] hover:bg-[#E4C986]"
-                      >
-                        Watch in {item.label}
-                      </button>
-                    ))}
+          <div
+            id={`${baseId}-panel`}
+            role="tabpanel"
+            aria-labelledby={`${baseId}-tab-${activeId}`}
+            className="lg:col-span-8"
+          >
+            <div key={`${activeId}-${language}`} className="kx-wipe overflow-hidden rounded-[28px] bg-[#12100D] ring-1 ring-white/10">
+              {video ? (
+                <video
+                  controls
+                  playsInline
+                  preload="metadata"
+                  poster={video.poster}
+                  onPlay={(event) => pauseOtherMedia(event.currentTarget)}
+                  aria-label={`${concept.title} film in ${languageLabel}`}
+                  className="aspect-video w-full bg-black object-cover"
+                >
+                  <source src={video.src} type="video/mp4" />
+                </video>
+              ) : (
+                <div className="relative flex aspect-video w-full items-center justify-center overflow-hidden">
+                  {cover && <img src={cover} alt="" className="absolute inset-0 h-full w-full object-cover opacity-45" />}
+                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_55%,rgba(0,0,0,0.35),rgba(0,0,0,0.85))]" />
+                  <div className="relative max-w-md px-6 text-center">
+                    <Clapperboard aria-hidden="true" strokeWidth={1.5} className="mx-auto h-8 w-8 text-[#E7C77D]" />
+                    <p className="mt-4 font-display text-3xl text-white sm:text-4xl">Coming soon</p>
+                    <p className="mt-2 text-[15px] text-white/75">The {languageLabel} film for {concept.title} is being made.</p>
+                    {otherLanguages.length > 0 && (
+                      <div className="mt-6 flex flex-wrap justify-center gap-2">
+                        {otherLanguages.map((item) => (
+                          <button key={item.id} type="button" onClick={() => setLanguage(item.id)} className="kx-btn kx-btn-gold !px-5 !py-2.5 text-sm">
+                            Watch in {item.label}
+                          </button>
+                        ))}
+                      </div>
+                    )}
                   </div>
-                )}
-              </div>
+                </div>
+              )}
             </div>
-          )}
+            <p className="mt-4 text-[15px] leading-relaxed text-white/60 lg:hidden">{concept.text}</p>
+          </div>
         </div>
       </div>
     </section>

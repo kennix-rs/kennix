@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import {
-  ArrowRight,
   Building2,
   ChevronDown,
   Compass,
@@ -74,17 +73,20 @@ export default function Navbar({ activePage, setActivePage, openCircleModal }) {
   };
 
   const navClass = (active) => (
-    `relative px-3 py-2 text-[11px] font-semibold tracking-[0.14em] uppercase transition-colors ${
-      active ? 'text-[#8A681D]' : 'text-[#202420]/70 hover:text-[#111411]'
+    `relative px-3 py-2 text-[14.5px] font-medium transition-colors ${
+      active ? 'text-[#E7C77D]' : 'text-white/75 hover:text-white'
     }`
   );
 
+  // On the home page the header sits on the film until the page scrolls.
+  const overFilm = ['home', 'about', 'faq'].includes(activePage) && !isScrolled && !mobileMenuOpen;
+
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 border-b transition-all duration-300 ${
-        isScrolled
-          ? 'bg-[#F7F4EC] border-black/10 shadow-[0_8px_24px_rgba(0,0,0,0.1)]'
-          : 'bg-[#F7F4EC] border-black/10'
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,backdrop-filter] duration-500 ${
+        overFilm
+          ? 'border-transparent bg-transparent'
+          : 'border-white/10 bg-black/80 backdrop-blur-xl'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -126,13 +128,13 @@ export default function Navbar({ activePage, setActivePage, openCircleModal }) {
 
               {servicesOpen && (
                 <div className="absolute top-full right-0 pt-4 w-[420px]">
-                  <div className="rounded-2xl border border-white/10 bg-[#0D100F] p-2 shadow-[0_24px_80px_rgba(0,0,0,0.5)]">
+                  <div className="rounded-2xl border border-white/10 bg-black/95 p-2 shadow-[0_24px_80px_rgba(0,0,0,0.5)] backdrop-blur-xl">
                     <div className="px-4 py-3 border-b border-white/10">
-                      <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#D6B56C]">Our expertise</p>
+                      <p className="text-sm font-semibold text-[#E7C77D]">Our services</p>
                       <p className="mt-1 text-xs text-white/50">One connected development journey.</p>
                     </div>
                     <div className="py-2">
-                      {services.map(({ id, title, description, icon: Icon }, index) => (
+                      {services.map(({ id, title, description, icon: Icon }) => (
                         <button
                           key={id}
                           onClick={() => navigate(id)}
@@ -143,7 +145,7 @@ export default function Navbar({ activePage, setActivePage, openCircleModal }) {
                           </span>
                           <span className="min-w-0">
                             <span className="block text-sm font-semibold text-white">
-                              <span className="mr-2 text-[10px] text-white/30">0{index + 1}</span>{title}
+                              {title}
                             </span>
                             <span className="block mt-1 text-[11px] text-white/45">{description}</span>
                           </span>
@@ -160,10 +162,8 @@ export default function Navbar({ activePage, setActivePage, openCircleModal }) {
           <div className="hidden items-center gap-3 xl:flex">
             <button
               onClick={() => navigate('login')}
-              className={`inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-[10px] font-bold uppercase tracking-[0.13em] transition-colors ${
-                activePage === 'login'
-                  ? 'border-[#8A681D] bg-[#FFF8E7] text-[#6F5017]'
-                  : 'border-[#173F32]/18 bg-white/40 text-[#31453D] hover:border-[#173F32]/35 hover:bg-white/70'
+              className={`kx-btn !px-4 !py-2.5 text-sm ${
+                activePage === 'login' ? 'border border-[#E7C77D] text-[#E7C77D]' : 'kx-btn-ghost'
               }`}
             >
               <UserCheck className="h-3.5 w-3.5" />
@@ -171,24 +171,23 @@ export default function Navbar({ activePage, setActivePage, openCircleModal }) {
             </button>
             <button
               onClick={openCircleModal}
-              className="group rounded-full bg-[#D6B56C] px-5 py-2.5 text-[11px] font-bold uppercase tracking-[0.12em] text-[#12130F] hover:bg-[#E4C986] inline-flex items-center gap-2 shadow-[0_8px_24px_rgba(214,181,108,0.16)]"
+              className="kx-btn kx-btn-gold !px-5 !py-2.5 text-sm"
             >
               <Users className="w-4 h-4" />
               Create My Circle
-              <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
             </button>
           </div>
 
           <div className="flex xl:hidden items-center gap-2">
             <button
               onClick={openCircleModal}
-              className="hidden sm:block rounded-full bg-[#D6B56C] px-3.5 py-2 text-[10px] font-bold uppercase tracking-wider text-[#12130F]"
+              className="kx-btn kx-btn-gold !hidden !px-4 !py-2 text-sm sm:!inline-flex"
             >
               Create Circle
             </button>
             <button
               onClick={() => setMobileMenuOpen((open) => !open)}
-              className="w-10 h-10 rounded-full border border-black/15 text-[#162019] flex items-center justify-center"
+              className="w-10 h-10 rounded-full border border-white/25 bg-black/30 text-white backdrop-blur-md flex items-center justify-center"
               aria-label="Toggle navigation"
               aria-expanded={mobileMenuOpen}
             >
@@ -199,7 +198,7 @@ export default function Navbar({ activePage, setActivePage, openCircleModal }) {
       </div>
 
       {mobileMenuOpen && (
-        <div className="xl:hidden border-t border-black/10 bg-[#F7F4EC] px-4 py-5 shadow-2xl">
+        <div className="xl:hidden border-t border-white/10 bg-black px-4 py-5 shadow-2xl">
           <div className="max-w-7xl mx-auto space-y-1">
             {[
               ['about', 'About'],
@@ -207,18 +206,18 @@ export default function Navbar({ activePage, setActivePage, openCircleModal }) {
               ['projects', 'Projects'],
               ['packages', 'Packages'],
             ].map(([id, label]) => (
-              <button key={id} onClick={() => navigate(id)} className="w-full rounded-lg px-3 py-3 text-left text-sm font-semibold text-[#202420]/80 hover:bg-black/5">
+              <button key={id} onClick={() => navigate(id)} className="w-full rounded-lg px-3 py-3 text-left font-display text-xl text-white/85 hover:bg-white/5">
                 {label}
               </button>
             ))}
-            <button onClick={() => navigate('login')} className="mt-2 flex w-full items-center gap-2 rounded-lg border border-[#173F32]/12 bg-white/55 px-3 py-3 text-left text-sm font-semibold text-[#173F32]">
+            <button onClick={() => navigate('login')} className="mt-3 flex w-full items-center gap-2 rounded-full border border-white/20 px-4 py-3 text-left text-sm font-semibold text-white">
               <UserCheck className="h-4 w-4" />
               Client Portal
             </button>
-            <div className="pt-4 mt-3 border-t border-black/10">
-              <p className="px-3 mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#8A681D]">Services</p>
+            <div className="pt-4 mt-4 border-t border-white/10">
+              <p className="px-3 mb-1 text-sm font-semibold text-[#E7C77D]">Services</p>
               {services.map(({ id, title }) => (
-                <button key={id} onClick={() => navigate(id)} className="w-full px-3 py-2.5 text-left text-xs text-[#202420]/65">
+                <button key={id} onClick={() => navigate(id)} className="w-full px-3 py-2.5 text-left text-sm text-white/65 hover:text-white">
                   {title}
                 </button>
               ))}
@@ -226,7 +225,7 @@ export default function Navbar({ activePage, setActivePage, openCircleModal }) {
           </div>
         </div>
       )}
-      <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-[#173F32]/45 via-[#D6B56C] to-[#A27B26]/45" />
+      
     </header>
   );
 }

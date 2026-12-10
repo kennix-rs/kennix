@@ -69,7 +69,7 @@ export default function App() {
       <button
         type="button"
         onClick={openCircleModal}
-        className="fixed bottom-20 right-4 z-40 inline-flex items-center gap-2 rounded-full border border-[#D6B56C]/40 bg-[#153D30] px-5 py-3 text-[10px] font-bold uppercase tracking-[0.14em] text-white shadow-[0_14px_35px_rgba(0,0,0,0.3)] transition-transform hover:-translate-y-1 sm:bottom-6 sm:right-6"
+        className="kx-btn kx-btn-gold fixed bottom-5 right-4 z-40 !px-5 !py-3 text-sm shadow-[0_14px_35px_rgba(0,0,0,0.35)] sm:bottom-6 sm:right-6"
       >
         Enquire Now
       </button>

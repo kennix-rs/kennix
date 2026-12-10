@@ -52,9 +52,9 @@ export default function LocationPicker({ className = '' }) {
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-label={`City: ${city}`}
-        className="inline-flex items-center gap-2 rounded-lg bg-[#3C4D43] py-2 pl-3 pr-2.5 text-sm font-medium text-white shadow-[0_6px_16px_rgba(23,63,50,0.18)] transition-colors hover:bg-[#465a4e]"
+        className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 py-2 pl-3 pr-2.5 text-sm font-medium text-white backdrop-blur-md transition-colors hover:border-[#E7C77D]"
       >
-        <MapPin aria-hidden="true" className="h-4 w-4 fill-white text-[#3C4D43]" />
+        <MapPin aria-hidden="true" className="h-4 w-4 text-[#E7C77D]" />
         {city}
         <ChevronDown aria-hidden="true" className={`h-4 w-4 transition-transform ${open ? 'rotate-180' : ''}`} />
       </button>

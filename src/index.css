@@ -28,7 +28,7 @@
   body {
     background-color: var(--bg-main);
     color: var(--text-body);
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
     transition: background-color 0.3s ease, color 0.3s ease;
     overscroll-behavior-y: none;
   }
@@ -38,7 +38,9 @@
   }
 
   h1, h2, h3, .font-serif {
-    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-family: 'Marcellus', Georgia, serif;
+    font-weight: 400;
+    font-synthesis-weight: none;
   }
 }
 
@@ -190,17 +192,71 @@ html.light .text-emerald-gradient {
   }
 }
 
-/* Home page: Why KENNIX (after the design document's graphic) */
-.why-kennix-title {
-  background: linear-gradient(90deg, #0A5A31 0%, #13733F 32%, #B88F3A 58%, #E6C266 80%, #C9A24A 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  filter: drop-shadow(0 3px 6px rgba(60, 45, 10, 0.18));
+/* ------------------------------------------------------------------
+   KENNIX premium look: black, silver and gold from the logo.
+------------------------------------------------------------------- */
+:root {
+  --kx-ink: #000000;
+  --kx-night: #12100D;
+  --kx-gold: #C9A55A;
+  --kx-gold-light: #E7C77D;
+  --kx-silver: #C5CAD0;
+  --kx-mist: #EEEFF1;
+  --kx-ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
-.why-kennix-panel {
-  background:
-    radial-gradient(circle at 45% 50%, #13583A 0%, #0B3D27 46%, #08311D 70%);
-  -webkit-mask-image: linear-gradient(to right, #000 72%, transparent 100%);
-  mask-image: linear-gradient(to right, #000 72%, transparent 100%);
+
+::selection { background: #C9A55A; color: #000; }
+html { accent-color: #C9A55A; caret-color: #C9A55A; }
+:focus-visible { outline: 2px solid #C9A55A; outline-offset: 3px; }
+
+.font-display { font-family: 'Marcellus', Georgia, serif; font-weight: 400; }
+
+/* Buttons: they step up on hover and press on click. */
+.kx-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+  border-radius: 999px; padding: 0.95rem 1.6rem;
+  font-size: 0.9rem; font-weight: 600; letter-spacing: 0.01em; white-space: nowrap;
+  transition: transform 220ms var(--kx-ease), background-color 220ms, color 220ms, border-color 220ms, box-shadow 220ms;
+}
+.kx-btn:hover { transform: translateY(-2px); }
+.kx-btn:active { transform: translateY(0) scale(0.98); transition-duration: 90ms; }
+.kx-btn-gold { background: #C9A55A; color: #0B0A08; box-shadow: 0 10px 30px -10px rgba(201, 165, 90, 0.7); }
+.kx-btn-gold:hover { background: #E7C77D; box-shadow: 0 16px 36px -12px rgba(201, 165, 90, 0.85); }
+.kx-btn-ghost { border: 1px solid rgba(255, 255, 255, 0.35); color: #fff; backdrop-filter: blur(6px); background: rgba(0, 0, 0, 0.15); }
+.kx-btn-ghost:hover { border-color: #E7C77D; color: #E7C77D; }
+.kx-btn-ink { background: #0B0A08; color: #fff; }
+.kx-btn-ink:hover { background: #26221B; }
+.kx-btn-line { border: 1px solid rgba(11, 10, 8, 0.25); color: #0B0A08; }
+.kx-btn-line:hover { border-color: #0B0A08; }
+
+/* Links: the underline draws in. */
+.kx-link { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 320ms var(--kx-ease); padding-bottom: 2px; }
+.kx-link:hover { background-size: 100% 1px; }
+
+/* Photographs zoom a little inside their frame. */
+.kx-photo { overflow: hidden; }
+.kx-photo img { transition: transform 900ms var(--kx-ease); }
+.kx-photo:hover img, a:hover .kx-photo img, button:hover .kx-photo img { transform: scale(1.03); }
+
+/* The hero's one moment: the headline rises out of its lines while a gold arc,
+   like the one in the logo, draws across the film. */
+.kx-rise { display: block; overflow: hidden; padding-bottom: 0.08em; }
+.kx-rise > span { display: block; animation: kx-rise 900ms var(--kx-ease) both; }
+.kx-rise:nth-child(2) > span { animation-delay: 110ms; }
+.kx-rise:nth-child(3) > span { animation-delay: 220ms; }
+.kx-fade { animation: kx-fade 900ms var(--kx-ease) 420ms both; }
+.kx-arc path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: kx-draw 1800ms var(--kx-ease) 250ms forwards; }
+.kx-arc .kx-arc-glow { animation-delay: 380ms; }
+@keyframes kx-rise { from { transform: translateY(105%); } to { transform: none; } }
+@keyframes kx-fade { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes kx-draw { to { stroke-dashoffset: 0; } }
+
+/* Concept films: the new film wipes in from the left. */
+.kx-wipe { animation: kx-wipe 700ms var(--kx-ease) both; }
+@keyframes kx-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .kx-rise > span, .kx-fade, .kx-wipe { animation: none; }
+  .kx-arc path { animation: none; stroke-dashoffset: 0; }
+  .kx-btn, .kx-photo img, .kx-link { transition: none; }
 }

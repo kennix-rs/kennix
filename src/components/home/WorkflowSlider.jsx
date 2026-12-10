@@ -34,7 +34,7 @@ export default function WorkflowSlider() {
   };
 
   return (
-    <section id="workflow" className="scroll-mt-16 bg-[#F4F4F2] px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+    <section id="workflow" className="scroll-mt-16 bg-[#EEEFF1] px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
       <div
         role="region"
         aria-roledescription="carousel"
