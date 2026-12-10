@@ -189,3 +189,18 @@ html.light .text-emerald-gradient {
     scroll-behavior: auto !important;
   }
 }
+
+/* Home page: Why KENNIX (after the design document's graphic) */
+.why-kennix-title {
+  background: linear-gradient(90deg, #0A5A31 0%, #13733F 32%, #B88F3A 58%, #E6C266 80%, #C9A24A 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 3px 6px rgba(60, 45, 10, 0.18));
+}
+.why-kennix-panel {
+  background:
+    radial-gradient(circle at 45% 50%, #13583A 0%, #0B3D27 46%, #08311D 70%);
+  -webkit-mask-image: linear-gradient(to right, #000 72%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 72%, transparent 100%);
+}

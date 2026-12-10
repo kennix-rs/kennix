@@ -12,6 +12,7 @@ import {
   X,
 } from 'lucide-react';
 import KennixLogo from './KennixLogo';
+import LocationPicker from './LocationPicker';
 
 const services = [
   {
@@ -88,11 +89,14 @@ export default function Navbar({ activePage, setActivePage, openCircleModal }) {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className={`flex items-center justify-between transition-all duration-300 ${isScrolled ? 'h-20' : 'h-24'}`}>
-          <button onClick={() => navigate('home')} aria-label="KENNIX Home" className="shrink-0">
-            <KennixLogo size="sm" />
-          </button>
+          <div className="flex shrink-0 items-center gap-3 xl:gap-4">
+            <button onClick={() => navigate('home')} aria-label="KENNIX Home" className="shrink-0">
+              <KennixLogo size="sm" />
+            </button>
+            <LocationPicker />
+          </div>
 
-          <nav className="hidden lg:flex items-center gap-1">
+          <nav className="hidden xl:flex items-center gap-1">
             <button onClick={() => navigate('about')} className={navClass(activePage === 'about')}>
               About
             </button>
@@ -153,7 +157,7 @@ export default function Navbar({ activePage, setActivePage, openCircleModal }) {
 
           </nav>
 
-          <div className="hidden items-center gap-3 lg:flex">
+          <div className="hidden items-center gap-3 xl:flex">
             <button
               onClick={() => navigate('login')}
               className={`inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-[10px] font-bold uppercase tracking-[0.13em] transition-colors ${
@@ -175,7 +179,7 @@ export default function Navbar({ activePage, setActivePage, openCircleModal }) {
             </button>
           </div>
 
-          <div className="flex lg:hidden items-center gap-2">
+          <div className="flex xl:hidden items-center gap-2">
             <button
               onClick={openCircleModal}
               className="hidden sm:block rounded-full bg-[#D6B56C] px-3.5 py-2 text-[10px] font-bold uppercase tracking-wider text-[#12130F]"
@@ -195,7 +199,7 @@ export default function Navbar({ activePage, setActivePage, openCircleModal }) {
       </div>
 
       {mobileMenuOpen && (
-        <div className="lg:hidden border-t border-black/10 bg-[#F7F4EC] px-4 py-5 shadow-2xl">
+        <div className="xl:hidden border-t border-black/10 bg-[#F7F4EC] px-4 py-5 shadow-2xl">
           <div className="max-w-7xl mx-auto space-y-1">
             {[
               ['about', 'About'],

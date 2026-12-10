@@ -1,0 +1,117 @@
+// Home page content, from "Kennix Website Design Final Outprint" (December 2026).
+
+// The KENNIX intro film. The final film is still being made: until it arrives the
+// community story film stands in. To swap it, change src and poster here.
+export const introVideo = {
+  src: '/kennix-hero-story.mp4',
+  poster: '/kennix-hero-story-poster.jpg',
+  label: 'KENNIX introduction film',
+};
+
+export const heroTagline = 'Connecting People, Creating Places Together.';
+
+export const heroText =
+  "KENNIX makes your dream home a reality — whether you already own land or from identifying the right land to handing over a beautifully finished property, KENNIX coordinates every stage of construction, whether you're building independently or together with your Family/Friends/Community.";
+
+export const aboutParagraphs = [
+  'KENNIX is built on a simple belief — a home becomes more meaningful when surrounded by people who matter.',
+  'We bring families, friends, and like-minded communities together to create thoughtfully planned homes and living spaces.',
+  'What makes KENNIX different is our end-to-end approach! Based on your needs, our journey can begin with sourcing the right land, followed by architectural planning, construction, quality assurance, and personalized interiors — all the way to handing over your dream home.',
+  "Whether it's an individual house, villa, standalone apartment, community development, or Commercial Spaces, we simplify the entire journey through professional coordination, transparency, and attention to detail.",
+  'At KENNIX, we go beyond constructing buildings — we connect people, bring their visions to life, and create places where relationships grow, and generations stay connected.',
+];
+
+export const whyKennix = {
+  intro:
+    'More than construction — we create homes and communities where people who matter live closer, grow together, and build a lasting legacy.',
+  items: [
+    { id: 'people', title: 'People-Centric Living', text: 'Homes designed around families, friends, and like-minded communities.' },
+    { id: 'land', title: 'Flexible Land Options', text: 'Build on your own land or let KENNIX help you source the right one.' },
+    { id: 'design', title: 'Thoughtful Planning & Design', text: 'Functional, aesthetic, and future-ready space planning and architecture.' },
+    { id: 'construction', title: 'End-to-End Construction', text: 'From approvals and planning to construction and final handover, we manage it all.' },
+    { id: 'quality', title: 'Assured Quality', text: 'Defined quality processes, regular checks, and transparent progress at every stage.' },
+    { id: 'interiors', title: 'Personalized Interiors', text: 'Interiors that reflect your style, needs, and the way you live.' },
+  ],
+};
+
+export const videoLanguages = [
+  { id: 'en', label: 'English' },
+  { id: 'hi', label: 'Hindi' },
+  { id: 'te', label: 'Telugu' },
+];
+
+// One film per concept and language. A language without a film shows "coming soon" over
+// the concept's cover picture (or its film's poster).
+export const conceptVideos = [
+  {
+    id: 'individual-homes',
+    title: 'Individual Homes',
+    text: 'A home designed around you, on your own land or on land KENNIX helps you find.',
+    cover: '/project-m-vista-residency.jpg',
+    videos: {},
+  },
+  {
+    id: 'communities',
+    title: 'Communities',
+    text: 'Explore opportunities with social or cultural networks.',
+    cover: '/project-proposed-villa-community.jpg',
+    videos: {},
+  },
+  {
+    id: 'friends',
+    title: 'Friends',
+    text: 'Explore homes close to the friends you want nearby.',
+    videos: {
+      en: { src: '/kennix-hero-story.mp4', poster: '/kennix-hero-story-poster.jpg' },
+    },
+  },
+  {
+    id: 'families',
+    title: 'Families',
+    text: 'Parents, children and cousins living independently, together.',
+    videos: {
+      en: { src: '/kennix-circle-story.mp4', poster: '/kennix-circle-story-poster.jpg' },
+    },
+  },
+];
+
+export const workflowSteps = [
+  {
+    title: 'Connect & Consult',
+    text: 'Share your vision, lifestyle preferences, location and budget with our experts. Whether you already own land or are looking for the perfect location, we help you get started.',
+    image: '/workflow/workflow-1-connect-consult.jpg',
+    alt: 'A KENNIX expert going through house plans with a couple',
+  },
+  {
+    title: 'Land & Feasibility',
+    text: 'Identify the right property, facilitate legal verification, land surveys and soil testing, and assess construction feasibility before moving forward.',
+    image: '/workflow/workflow-2-land-feasibility.jpg',
+    alt: 'A surveyor measuring a plot of land',
+  },
+  {
+    title: 'Design & Personalize',
+    text: 'Bring your vision to life with personalized architectural designs, floor plans, 3D elevations and structural planning tailored to your lifestyle.',
+    image: '/workflow/workflow-3-design-personalize.jpg',
+    alt: 'An architect marking up a floor plan next to a 3D model of a house',
+  },
+  {
+    title: 'Finalize & Onboard',
+    text: 'Review your detailed quotation, material specifications, construction timeline and payment schedule. Finalize the agreement and coordinate applicable government approvals.',
+    image: '/workflow/workflow-4-finalize-onboard.jpg',
+    alt: 'A couple signing the agreement',
+  },
+  {
+    title: 'Build & Monitor',
+    text: 'Watch your dream home take shape through contractor-led construction, dedicated project management, stage-wise quality inspections and transparent progress updates.',
+    image: '/workflow/workflow-5-build-monitor.jpg',
+    alt: 'An engineer with drawings in front of a house under construction',
+  },
+  {
+    title: 'Handover & Move In',
+    text: 'Experience a smooth handover following final quality inspections, applicable statutory clearances and documentation, with continued warranty support.',
+    image: '/workflow/workflow-6-handover-move-in.jpg',
+    alt: 'A couple receiving the keys to their new home',
+  },
+];
+
+export const cities = ['Hyderabad'];
