@@ -228,6 +228,7 @@ html { accent-color: #C9A55A; caret-color: #C9A55A; }
 .kx-btn-ink:hover { background: #26221B; }
 .kx-btn-line { border: 1px solid rgba(11, 10, 8, 0.25); color: #0B0A08; }
 .kx-btn-line:hover { border-color: #0B0A08; }
+.kx-btn:disabled { opacity: 0.35; cursor: default; transform: none; box-shadow: none; }
 
 /* Links: the underline draws in. */
 .kx-link { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 320ms var(--kx-ease); padding-bottom: 2px; }
