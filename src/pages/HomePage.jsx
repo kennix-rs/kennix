@@ -68,7 +68,8 @@ function Hero() {
         <path pathLength="1" d="M-40 390 C 400 360 980 330 1480 200" stroke="url(#kx-arc-gold)" strokeWidth="1.4" fill="none" />
       </svg>
 
-      <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 pb-16 pt-32 sm:px-8 sm:pb-24 sm:pt-36 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-14 lg:pb-28 lg:pt-40">
+      {/* 40% text, 60% film, across the screen (up to 1680 px). */}
+      <div className="mx-auto grid max-w-[1680px] items-center gap-10 px-5 pb-16 pt-32 sm:px-8 sm:pb-24 sm:pt-36 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-12 lg:px-12 lg:pb-24 lg:pt-36">
         {/* The tagline is sized to this column (the longer line is about 11.4 em wide), so it always fits. */}
         <div className="@container">
           <h1 className="font-tagline text-[clamp(1.4rem,8.4cqw,3.4rem)] font-semibold leading-[1.12] tracking-[-0.01em]">
