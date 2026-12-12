@@ -91,7 +91,7 @@ export default function Navbar({ activePage, setActivePage, openCircleModal }) {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className={`flex items-center justify-between transition-all duration-300 ${isScrolled ? 'h-20' : 'h-24'}`}>
-          <div className="flex shrink-0 items-center gap-3 xl:gap-4">
+          <div className="flex shrink-0 items-center gap-2 min-[360px]:gap-3 xl:gap-4">
             <button onClick={() => navigate('home')} aria-label="KENNIX Home" className="shrink-0">
               <KennixLogo size="sm" />
             </button>

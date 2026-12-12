@@ -69,8 +69,9 @@ function Hero() {
       </svg>
 
       <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 pb-16 pt-32 sm:px-8 sm:pb-24 sm:pt-36 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-14 lg:pb-28 lg:pt-40">
-        <div>
-          <h1 className="font-tagline text-[clamp(1.6rem,6.9vw,3rem)] font-semibold leading-[1.12] tracking-[-0.01em] lg:text-[clamp(2.3rem,3.25vw,3.3rem)]">
+        {/* The tagline is sized to this column (the longer line is about 11.4 em wide), so it always fits. */}
+        <div className="@container">
+          <h1 className="font-tagline text-[clamp(1.4rem,8.4cqw,3.4rem)] font-semibold leading-[1.12] tracking-[-0.01em]">
             <span className="kx-rise"><span className="whitespace-nowrap">{heroTagline[0]}</span></span>
             <span className="kx-rise"><span className="whitespace-nowrap text-[#E7C77D]">{heroTagline[1]}</span></span>
           </h1>
@@ -119,20 +120,21 @@ function Hero() {
   );
 }
 
-// About KENNIX: the document's text only, set for reading on a deep green ground.
+// About KENNIX: the document's text only, set for reading on a deep green ground,
+// compact enough to read on one screen without scrolling.
 function About() {
   return (
-    <section id="about" className="relative isolate scroll-mt-20 overflow-hidden bg-[#0E2A1F] px-5 py-24 text-[#F3EEE2] sm:px-8 sm:py-32">
+    <section id="about" className="relative isolate scroll-mt-20 overflow-hidden bg-[#0E2A1F] px-4 py-5 text-[#F3EEE2] sm:px-8 sm:py-16">
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_0%,rgba(231,199,125,0.16),transparent_60%),radial-gradient(ellipse_at_50%_110%,rgba(0,0,0,0.35),transparent_55%)]" />
-      <div className="font-palatino mx-auto max-w-3xl text-center">
+      <div className="font-palatino mx-auto max-w-4xl text-center">
         <div className="flex items-center justify-center gap-4 sm:gap-6">
           <span aria-hidden="true" className="h-px w-12 bg-gradient-to-r from-transparent to-[#C9A55A] sm:w-24" />
-          <h2 className="font-palatino text-[2.2rem] font-bold tracking-[0.01em] text-white sm:text-5xl">About KENNIX</h2>
+          <h2 className="font-palatino text-[1.55rem] font-bold tracking-[0.01em] text-white sm:text-[2.4rem]">About KENNIX</h2>
           <span aria-hidden="true" className="h-px w-12 bg-gradient-to-l from-transparent to-[#C9A55A] sm:w-24" />
         </div>
-        <div className="mt-12 space-y-7 text-left text-[18px] leading-[1.85] sm:text-[19px]">
+        <div className="mt-4 space-y-2.5 text-left text-[14px] leading-[1.5] sm:mt-8 sm:space-y-4 sm:text-[17px] sm:leading-[1.65]">
           {aboutParagraphs.map((parts, index) => (
-            <p key={index} className={index === 0 ? 'text-[1.35rem] leading-[1.6] text-white sm:text-[1.6rem]' : 'text-[#F3EEE2]/85'}>
+            <p key={index} className={index === 0 ? 'text-[1rem] leading-[1.45] text-white sm:text-[1.3rem] sm:leading-[1.5]' : 'text-[#F3EEE2]/85'}>
               {parts.map((part, i) => (typeof part === 'string'
                 ? <React.Fragment key={i}>{part}</React.Fragment>
                 : <strong key={i} className="font-bold text-[#E7C77D]">{part.strong}</strong>))}

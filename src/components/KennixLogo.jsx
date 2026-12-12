@@ -4,7 +4,7 @@ import React from 'react';
 // sits on the page's own background: tone "dark" (silver and gold) or "light" (graphite and gold).
 export default function KennixLogo({ size = "md", className = "", tone = "dark" }) {
   const sizeMap = {
-    sm: "h-12 sm:h-14",
+    sm: "h-10 min-[360px]:h-12 sm:h-14",
     md: "h-14 sm:h-16",
     lg: "h-16 sm:h-20",
     xl: "h-20 sm:h-24",
