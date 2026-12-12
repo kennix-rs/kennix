@@ -40,38 +40,39 @@ export const videoLanguages = [
   { id: 'te', label: 'Telugu' },
 ];
 
-// One film per concept and language. A language without a film shows "coming soon" over
-// the concept's cover picture (or its film's poster).
+// The four KENNIX concept films, each in English, Hindi and Telugu (subtitles are in the film).
+// A language without a film shows "coming soon" over the concept's poster.
+// Web copies are in public/films (720p H.264, fast start); the poster is the film's first frame.
+const filmSet = (id) => ({
+  en: { src: `/films/kx-${id}-en.mp4`, poster: `/films/kx-${id}.jpg` },
+  hi: { src: `/films/kx-${id}-hi.mp4`, poster: `/films/kx-${id}.jpg` },
+  te: { src: `/films/kx-${id}-te.mp4`, poster: `/films/kx-${id}.jpg` },
+});
+
 export const conceptVideos = [
   {
     id: 'individual-homes',
     title: 'Individual Homes',
     text: 'A home designed around you, on your own land or on land KENNIX helps you find.',
-    cover: '/project-m-vista-residency.jpg',
-    videos: {},
+    videos: filmSet('individual-homes'),
   },
   {
     id: 'communities',
     title: 'Communities',
     text: 'Explore opportunities with social or cultural networks.',
-    cover: '/project-proposed-villa-community.jpg',
-    videos: {},
+    videos: filmSet('communities'),
   },
   {
     id: 'friends',
     title: 'Friends',
     text: 'Explore homes close to the friends you want nearby.',
-    videos: {
-      en: { src: '/kennix-hero-story.mp4', poster: '/kennix-hero-story-poster.jpg' },
-    },
+    videos: filmSet('friends'),
   },
   {
     id: 'families',
     title: 'Families',
     text: 'Parents, children and cousins living independently, together.',
-    videos: {
-      en: { src: '/kennix-circle-story.mp4', poster: '/kennix-circle-story-poster.jpg' },
-    },
+    videos: filmSet('families'),
   },
 ];
 
