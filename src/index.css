@@ -210,6 +210,9 @@ html { accent-color: #C9A55A; caret-color: #C9A55A; }
 :focus-visible { outline: 2px solid #C9A55A; outline-offset: 3px; }
 
 .font-display { font-family: 'Marcellus', Georgia, serif; font-weight: 400; }
+.font-tagline { font-family: 'Playfair Display', Georgia, serif; }
+/* About KENNIX: the fonts the design document asks for, in order, with close fallbacks. */
+.font-palatino { font-family: 'Palatino Linotype', Palatino, 'Book Antiqua', 'Amasis MT Pro Medium', 'Amasis MT Pro', Latha, Georgia, serif; }
 
 /* Buttons: they step up on hover and press on click. */
 .kx-btn {

@@ -8,22 +8,33 @@ export const introVideo = {
   label: 'KENNIX introduction film',
 };
 
-export const heroTagline = 'Connecting People, Creating Places Together.';
+// The tagline, always on two lines.
+export const heroTagline = ['Connecting People,', 'Creating Places Together.'];
 
 export const heroText =
   "KENNIX makes your dream home a reality — whether you already own land or from identifying the right land to handing over a beautifully finished property, KENNIX coordinates every stage of construction, whether you're building independently or together with your Family/Friends/Community.";
 
+// About KENNIX, word for word from the document. Each paragraph is a list of parts;
+// { strong } parts are the phrases the document sets in bold.
 export const aboutParagraphs = [
-  'KENNIX is built on a simple belief — a home becomes more meaningful when surrounded by people who matter.',
-  'We bring families, friends, and like-minded communities together to create thoughtfully planned homes and living spaces.',
-  'What makes KENNIX different is our end-to-end approach! Based on your needs, our journey can begin with sourcing the right land, followed by architectural planning, construction, quality assurance, and personalized interiors — all the way to handing over your dream home.',
-  "Whether it's an individual house, villa, standalone apartment, community development, or Commercial Spaces, we simplify the entire journey through professional coordination, transparency, and attention to detail.",
-  'At KENNIX, we go beyond constructing buildings — we connect people, bring their visions to life, and create places where relationships grow, and generations stay connected.',
+  ['KENNIX is built on a simple belief — a home becomes more meaningful when surrounded by people who matter.'],
+  ['We bring families, friends, and like-minded communities together to create thoughtfully planned homes and living spaces.'],
+  [
+    'What makes KENNIX different is our end-to-end approach! Based on your needs, our journey can begin with ',
+    { strong: 'sourcing the right land, followed by architectural planning, construction, quality assurance, and personalized interiors' },
+    ' — all the way to handing over your dream home.',
+  ],
+  ["Whether it's an individual house, villa, standalone apartment, community development, or Commercial Spaces, we simplify the entire journey through professional coordination, transparency, and attention to detail."],
+  [
+    'At KENNIX, we go beyond constructing buildings — ',
+    { strong: 'we connect people, bring their visions to life, and create places where relationships grow, and generations stay connected.' },
+  ],
 ];
 
 export const whyKennix = {
   intro:
     'More than construction — we create homes and communities where people who matter live closer, grow together, and build a lasting legacy.',
+  // Each reason's picture is its gold icon from the document's "Why KENNIX" artwork.
   items: [
     { id: 'people', title: 'People-Centric Living', text: 'Homes designed around families, friends, and like-minded communities.' },
     { id: 'land', title: 'Flexible Land Options', text: 'Build on your own land or let KENNIX help you source the right one.' },

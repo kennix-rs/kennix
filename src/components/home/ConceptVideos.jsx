@@ -41,27 +41,9 @@ export default function ConceptVideos() {
   return (
     <section id="concept-videos" className="scroll-mt-20 border-t border-white/10 bg-black px-5 py-24 text-white sm:px-8 sm:py-32">
       <div className="mx-auto max-w-7xl">
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <h2 className="max-w-[16ch] text-4xl sm:text-5xl">KENNIX Signature Concept Videos</h2>
-          <div role="radiogroup" aria-label="Film language" className="inline-flex self-start rounded-full border border-white/15 bg-white/[0.04] p-1 lg:self-auto">
-            {videoLanguages.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                role="radio"
-                aria-checked={item.id === language}
-                onClick={() => setLanguage(item.id)}
-                className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors duration-200 sm:px-5 ${
-                  item.id === language ? 'bg-[#C9A55A] text-black' : 'text-white/70 hover:text-white'
-                }`}
-              >
-                {item.label}
-              </button>
-            ))}
-          </div>
-        </div>
+        <h2 className="whitespace-nowrap text-[clamp(1.3rem,5.5vw,2.5rem)]">KENNIX Signature Concept Videos</h2>
 
-        <div className="mt-12 grid gap-8 lg:grid-cols-12 lg:gap-12">
+        <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:gap-12">
           <div role="tablist" aria-label="Concepts" aria-orientation="vertical" className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:col-span-4 lg:grid-cols-1 lg:gap-0 lg:self-center">
             {conceptVideos.map((item, index) => {
               const Icon = icons[item.id];
@@ -99,6 +81,22 @@ export default function ConceptVideos() {
             aria-labelledby={`${baseId}-tab-${activeId}`}
             className="lg:col-span-8"
           >
+            <div role="radiogroup" aria-label="Film language" className="mb-4 inline-flex rounded-full border border-white/15 bg-white/[0.04] p-1">
+              {videoLanguages.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={item.id === language}
+                  onClick={() => setLanguage(item.id)}
+                  className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors duration-200 sm:px-5 ${
+                    item.id === language ? 'bg-[#C9A55A] text-black' : 'text-white/70 hover:text-white'
+                  }`}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
             <div key={`${activeId}-${language}`} className="kx-wipe overflow-hidden rounded-[28px] bg-[#12100D] ring-1 ring-white/10">
               {video ? (
                 <video
