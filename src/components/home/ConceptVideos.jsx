@@ -41,7 +41,10 @@ export default function ConceptVideos() {
   return (
     <section id="concept-videos" className="scroll-mt-20 border-t border-white/10 bg-black px-5 py-24 text-white sm:px-8 sm:py-32">
       <div className="mx-auto max-w-7xl">
-        <h2 className="whitespace-nowrap text-[clamp(1.3rem,5.5vw,2.5rem)]">KENNIX Signature Concept Videos</h2>
+        {/* One line at every width: the title is about 17.7em wide in Montserrat, so it is sized to its column. */}
+        <div className="@container">
+          <h2 className="whitespace-nowrap text-[min(5.5cqw,2.5rem)]">KENNIX Signature Concept Videos</h2>
+        </div>
 
         <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:gap-12">
           <div role="tablist" aria-label="Concepts" aria-orientation="vertical" className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:col-span-4 lg:grid-cols-1 lg:gap-0 lg:self-center">
@@ -63,9 +66,10 @@ export default function ConceptVideos() {
                     selected ? 'border-[#C9A55A]/60 bg-white/[0.04] lg:border-[#C9A55A] lg:bg-transparent' : 'border-white/10 lg:border-white/15'
                   }`}
                 >
-                  <span className="flex items-center gap-3">
+                  {/* On phones the icon sits above the title, so a long title like "Communities" fits its tab. */}
+                  <span className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-3">
                     <Icon aria-hidden="true" strokeWidth={1.5} className={`h-5 w-5 shrink-0 transition-colors ${selected ? 'text-[#E7C77D]' : 'text-white/45 group-hover:text-white/80'}`} />
-                    <span className={`font-display text-lg leading-tight transition-colors sm:text-xl lg:text-[1.9rem] ${selected ? 'text-white' : 'text-white/55 group-hover:text-white/85'}`}>
+                    <span className={`font-display text-base leading-tight transition-colors min-[400px]:text-lg sm:text-xl lg:text-[1.9rem] ${selected ? 'text-white' : 'text-white/55 group-hover:text-white/85'}`}>
                       {item.title}
                     </span>
                   </span>

@@ -122,12 +122,12 @@ export default function InteriorsSmartHomesPage({ setActivePage }) {
           <p className="text-xs text-slate-400 mt-1">Select a tier to explore curated finish packages for KENNIX developments.</p>
         </div>
 
-        <div className="flex justify-center space-x-3 mb-8">
+        <div className="flex flex-wrap justify-center gap-2 mb-8 sm:gap-3">
           {['essential', 'premium', 'signature'].map(t => (
             <button
               key={t}
               onClick={() => setSelectedTier(t)}
-              className={`px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all ${
+              className={`px-4 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all sm:px-6 ${
                 selectedTier === t 
                   ? 'bg-amber-400 text-slate-950 shadow-[0_0_20px_rgba(212,175,55,0.6)]' 
                   : 'glass-card text-slate-300 hover:text-white border border-slate-700'

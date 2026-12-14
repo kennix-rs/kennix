@@ -5,6 +5,8 @@ import React from 'react';
 export default function KennixLogo({ size = "md", className = "", tone = "dark" }) {
   const sizeMap = {
     sm: "h-10 min-[360px]:h-12 sm:h-14",
+    // The site header: a little smaller on phones under 390px, so the city picker and menu fit beside it.
+    nav: "h-9 min-[360px]:h-10 min-[390px]:h-12 sm:h-14",
     md: "h-14 sm:h-16",
     lg: "h-16 sm:h-20",
     xl: "h-20 sm:h-24",

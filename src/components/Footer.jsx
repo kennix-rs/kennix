@@ -21,9 +21,11 @@ const services = [
 
 export default function Footer({ setActivePage, openCircleModal }) {
   return (
-    <footer className="relative z-10 border-t border-white/10 bg-black px-5 pb-10 pt-20 text-[15px] text-white/65 sm:px-8">
-      <div className="mx-auto mb-14 grid max-w-7xl grid-cols-1 gap-12 md:grid-cols-12">
-        <div className="space-y-6 md:col-span-4">
+    <footer className="relative z-10 border-t border-white/10 bg-black px-5 pb-24 pt-20 text-[15px] text-white/65 sm:px-8">
+      {/* pb-24 keeps the last line clear of the floating "Enquire Now" button. */}
+      {/* Two columns up to xl, then four: the link columns take their own width, so no link wraps. */}
+      <div className="mx-auto mb-14 grid max-w-7xl grid-cols-1 gap-x-12 gap-y-12 sm:grid-cols-2 xl:grid-cols-[minmax(0,1.3fr)_auto_auto_minmax(0,1fr)]">
+        <div className="space-y-6">
           <KennixLogo size="lg" />
           <p className="max-w-sm leading-relaxed">
             KENNIX connects where you live with who you want around you. Bringing property, families, friends, and communities together into thoughtfully planned residential developments.
@@ -34,18 +36,18 @@ export default function Footer({ setActivePage, openCircleModal }) {
           </button>
         </div>
 
-        <div className="space-y-4 md:col-span-2">
+        <div className="space-y-4">
           <h4 className="font-display text-lg text-white">Navigation</h4>
           <ul className="space-y-2.5">
             {navigation.map(([id, label]) => (
               <li key={id}>
-                <button type="button" onClick={() => setActivePage(id)} className="kx-link hover:text-white">{label}</button>
+                <button type="button" onClick={() => setActivePage(id)} className="kx-link text-left hover:text-white">{label}</button>
               </li>
             ))}
           </ul>
         </div>
 
-        <div className="space-y-4 md:col-span-3">
+        <div className="space-y-4">
           <h4 className="font-display text-lg text-white">Our Services</h4>
           <ul className="space-y-2.5">
             {services.map(([id, label]) => (
@@ -56,7 +58,7 @@ export default function Footer({ setActivePage, openCircleModal }) {
           </ul>
         </div>
 
-        <div className="space-y-4 md:col-span-3">
+        <div className="space-y-4">
           <h4 className="font-display text-lg text-white">Headquarters & Reach</h4>
           <ul className="space-y-3">
             <li className="flex items-start gap-2.5">

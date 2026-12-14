@@ -69,7 +69,7 @@ function Hero() {
       </svg>
 
       {/* 40% text, 60% film, across the screen (up to 1680 px). */}
-      <div className="mx-auto grid max-w-[1680px] items-center gap-10 px-5 pb-16 pt-32 sm:px-8 sm:pb-24 sm:pt-36 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-12 lg:px-12 lg:pb-24 lg:pt-36">
+      <div className="mx-auto grid max-w-[1680px] items-center gap-10 px-5 pb-16 pt-32 sm:px-8 sm:pb-24 sm:pt-36 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-12 lg:px-12 lg:pb-24 lg:pt-36 xl:px-8 min-[1360px]:px-12">
         {/* Montserrat Light in capitals with wide spacing (feedback 13 Dec 2026). The tagline is sized to
             this column: the longer line is about 18 em wide, so 5.4% of the column always fits. */}
         <div className="@container">

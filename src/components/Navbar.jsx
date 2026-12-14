@@ -65,7 +65,8 @@ export default function Navbar({ activePage, setActivePage, openCircleModal }) {
   };
 
   const navClass = (active) => (
-    `relative px-3 py-2 text-[14.5px] font-medium transition-colors ${
+    // 16px from 1360px wide; 15px (and a little less padding) below, so the menu still fits at 1280px.
+    `relative px-2.5 py-2 text-[15px] font-medium transition-colors min-[1360px]:px-3 min-[1360px]:text-[16px] ${
       active ? 'text-[#E7C77D]' : 'text-white/75 hover:text-white'
     }`
   );
@@ -81,11 +82,13 @@ export default function Navbar({ activePage, setActivePage, openCircleModal }) {
           : 'border-white/10 bg-black/80 backdrop-blur-xl'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* The same width and side padding as the home hero, so the logo and the buttons sit at its edges
+          (a little less padding from 1280 to 1359px, where the full menu only just fits). */}
+      <div className="mx-auto max-w-[1680px] px-3 min-[360px]:px-4 sm:px-8 lg:px-12 xl:px-8 min-[1360px]:px-12">
         <div className={`flex items-center justify-between transition-all duration-300 ${isScrolled ? 'h-20' : 'h-24'}`}>
           <div className="flex shrink-0 items-center gap-2 min-[360px]:gap-3 xl:gap-4">
             <button onClick={() => navigate('home')} aria-label="KENNIX Home" className="shrink-0">
-              <KennixLogo size="sm" />
+              <KennixLogo size="nav" />
             </button>
             <LocationPicker />
           </div>
@@ -154,7 +157,7 @@ export default function Navbar({ activePage, setActivePage, openCircleModal }) {
           <div className="hidden items-center gap-3 xl:flex">
             <button
               onClick={() => navigate('login')}
-              className={`kx-btn !px-4 !py-2.5 text-sm ${
+              className={`kx-btn !px-4 !py-2.5 text-sm min-[1360px]:text-[15px] ${
                 activePage === 'login' ? 'border border-[#E7C77D] text-[#E7C77D]' : 'kx-btn-ghost'
               }`}
             >
@@ -163,7 +166,7 @@ export default function Navbar({ activePage, setActivePage, openCircleModal }) {
             </button>
             <button
               onClick={openCircleModal}
-              className="kx-btn kx-btn-gold !px-5 !py-2.5 text-sm"
+              className="kx-btn kx-btn-gold !px-5 !py-2.5 text-sm min-[1360px]:text-[15px]"
             >
               <Users className="w-4 h-4" />
               Create My Circle

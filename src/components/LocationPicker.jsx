@@ -52,7 +52,7 @@ export default function LocationPicker({ className = '' }) {
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-label={`City: ${city}`}
-        className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 py-2 pl-3 pr-2.5 text-sm font-medium text-white backdrop-blur-md transition-colors hover:border-[#E7C77D]"
+        className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 py-2 pl-3 pr-2.5 text-sm font-medium max-[359px]:gap-1.5 max-[359px]:pl-2.5 max-[359px]:text-[13px] text-white backdrop-blur-md min-[1360px]:text-[15px] transition-colors hover:border-[#E7C77D]"
       >
         <MapPin aria-hidden="true" className="h-4 w-4 text-[#E7C77D]" />
         {city}
