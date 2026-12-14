@@ -62,14 +62,6 @@ export default function Navbar({ activePage, setActivePage, openCircleModal }) {
     setActivePage(page);
     setServicesOpen(false);
     setMobileMenuOpen(false);
-    if (page === 'login') {
-      window.history.replaceState({}, '', '/?portal=login');
-    } else if (page === 'packages') {
-      window.history.replaceState({}, '', '/?page=packages');
-    } else if (window.location.search) {
-      window.history.replaceState({}, '', '/');
-    }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const navClass = (active) => (

@@ -1,5 +1,12 @@
 @import "tailwindcss";
 
+/* One font for the whole site: Montserrat, the nearest web font to the KENNIX logo's lettering
+   (feedback 13 Dec 2026). Tailwind's sans and serif utilities use it too. */
+@theme {
+  --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
 @layer base {
   /* Dark Theme Default Variables */
   :root {
@@ -28,7 +35,7 @@
   body {
     background-color: var(--bg-main);
     color: var(--text-body);
-    font-family: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: var(--font-sans);
     transition: background-color 0.3s ease, color 0.3s ease;
     overscroll-behavior-y: none;
   }
@@ -37,10 +44,9 @@
     scroll-behavior: smooth;
   }
 
-  h1, h2, h3, .font-serif {
-    font-family: 'Marcellus', Georgia, serif;
-    font-weight: 400;
-    font-synthesis-weight: none;
+  h1, h2, h3 {
+    font-family: var(--font-sans);
+    font-weight: 600;
   }
 }
 
@@ -209,10 +215,8 @@ html.light .text-emerald-gradient {
 html { accent-color: #C9A55A; caret-color: #C9A55A; }
 :focus-visible { outline: 2px solid #C9A55A; outline-offset: 3px; }
 
-.font-display { font-family: 'Marcellus', Georgia, serif; font-weight: 400; }
-.font-tagline { font-family: 'Playfair Display', Georgia, serif; }
-/* About KENNIX: the fonts the design document asks for, in order, with close fallbacks. */
-.font-palatino { font-family: 'Palatino Linotype', Palatino, 'Book Antiqua', 'Amasis MT Pro Medium', 'Amasis MT Pro', Latha, Georgia, serif; }
+.font-display { font-family: var(--font-sans); font-weight: 600; }
+.font-brand { font-family: var(--font-sans); }
 
 /* Buttons: they step up on hover and press on click. */
 .kx-btn {

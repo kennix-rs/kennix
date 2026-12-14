@@ -11,8 +11,12 @@ export const introVideo = {
 // The tagline, always on two lines.
 export const heroTagline = ['Connecting People,', 'Creating Places Together.'];
 
-export const heroText =
-  "KENNIX makes your dream home a reality — whether you already own land or from identifying the right land to handing over a beautifully finished property, KENNIX coordinates every stage of construction, whether you're building independently or together with your Family/Friends/Community.";
+// The text under the tagline; { strong } parts are set in gold (feedback 13 Dec 2026).
+export const heroText = [
+  { strong: 'KENNIX makes your dream home a reality' },
+  " — whether you already own land or from identifying the right land to handing over a beautifully finished property, KENNIX coordinates every stage of construction, whether you're building independently or together with your ",
+  { strong: 'Family/Friends/Community.' },
+];
 
 // About KENNIX, word for word from the document. Each paragraph is a list of parts;
 // { strong } parts are the phrases the document sets in bold.

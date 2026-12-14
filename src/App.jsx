@@ -57,6 +57,23 @@ export default function App() {
     document.body.style.color = theme === 'dark' ? '#F1F5F9' : '#0F1715';
   }, [theme, isV2]);
 
+  // Every link goes through here (menu, footer and the pages' own buttons), so a new page always
+  // opens at its top and About / FAQs scroll to their section on the home page, even when it is
+  // already showing. The URL keeps ?page=packages and ?portal=login shareable.
+  const navigate = (page) => {
+    setActivePage(page);
+    if (page === 'login') window.history.replaceState({}, '', '/?portal=login');
+    else if (page === 'packages') window.history.replaceState({}, '', '/?page=packages');
+    else if (window.location.search) window.history.replaceState({}, '', '/');
+    if (page === 'about' || page === 'faq') {
+      // Glide within the home page; coming from another page, open at the section.
+      const behavior = ['home', 'about', 'faq'].includes(activePage) ? 'smooth' : 'instant';
+      window.requestAnimationFrame(() => document.getElementById(page)?.scrollIntoView({ behavior, block: 'start' }));
+    } else {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+  };
+
   const toggleTheme = () => {
     setTheme(prev => (prev === 'dark' ? 'light' : 'dark'));
   };
@@ -93,35 +110,34 @@ export default function App() {
       case 'faq':
         return (
           <HomePage 
-            setActivePage={setActivePage} 
+            setActivePage={navigate} 
             openCircleModal={openCircleModal} 
             setSelectedProject={setSelectedProject} 
             theme={theme}
-            initialSection={activePage === 'home' ? 'home' : activePage}
           />
         );
       case 'community-development':
         return (
           <CommunityDevelopmentPage 
             openCircleModal={openCircleModal} 
-            setActivePage={setActivePage} 
+            setActivePage={navigate} 
             theme={theme}
           />
         );
       case 'residential-construction':
-        return <ResidentialConstructionPage setActivePage={setActivePage} />;
+        return <ResidentialConstructionPage setActivePage={navigate} />;
       case 'commercial-construction':
-        return <CommercialConstructionPage setActivePage={setActivePage} />;
+        return <CommercialConstructionPage setActivePage={navigate} />;
       case 'architecture-design':
-        return <ArchitectureDesignPage setActivePage={setActivePage} />;
+        return <ArchitectureDesignPage setActivePage={navigate} />;
       case 'interiors-smart-homes':
-        return <InteriorsSmartHomesPage setActivePage={setActivePage} />;
+        return <InteriorsSmartHomesPage setActivePage={navigate} />;
       case 'why-kennix':
-        return <WhyKennixPage openCircleModal={openCircleModal} setActivePage={setActivePage} />;
+        return <WhyKennixPage openCircleModal={openCircleModal} setActivePage={navigate} />;
       case 'how-it-works':
-        return <HowItWorksPage openCircleModal={openCircleModal} setActivePage={setActivePage} />;
+        return <HowItWorksPage openCircleModal={openCircleModal} setActivePage={navigate} />;
       case 'quality-assurance':
-        return <QualityAssurancePage setActivePage={setActivePage} />;
+        return <QualityAssurancePage setActivePage={navigate} />;
       case 'projects':
         return (
           <ProjectsPage 
@@ -136,11 +152,10 @@ export default function App() {
       default:
         return (
           <HomePage 
-            setActivePage={setActivePage} 
+            setActivePage={navigate} 
             openCircleModal={openCircleModal} 
             setSelectedProject={setSelectedProject} 
             theme={theme}
-            initialSection="home"
           />
         );
     }
@@ -153,7 +168,7 @@ export default function App() {
       {/* Fixed Luxury Navigation Header */}
       <Navbar 
         activePage={activePage} 
-        setActivePage={setActivePage} 
+        setActivePage={navigate} 
         openCircleModal={openCircleModal} 
         theme={theme}
         toggleTheme={toggleTheme}
@@ -166,7 +181,7 @@ export default function App() {
 
       {/* Footer */}
       <Footer 
-        setActivePage={setActivePage} 
+        setActivePage={navigate} 
         openCircleModal={openCircleModal} 
         theme={theme}
       />

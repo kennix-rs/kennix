@@ -70,14 +70,18 @@ function Hero() {
 
       {/* 40% text, 60% film, across the screen (up to 1680 px). */}
       <div className="mx-auto grid max-w-[1680px] items-center gap-10 px-5 pb-16 pt-32 sm:px-8 sm:pb-24 sm:pt-36 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-12 lg:px-12 lg:pb-24 lg:pt-36">
-        {/* The tagline is sized to this column (the longer line is about 11.4 em wide), so it always fits. */}
+        {/* Montserrat Light in capitals with wide spacing (feedback 13 Dec 2026). The tagline is sized to
+            this column: the longer line is about 18 em wide, so 5.4% of the column always fits. */}
         <div className="@container">
-          <h1 className="font-tagline text-[clamp(1.4rem,8.4cqw,3.4rem)] font-semibold leading-[1.12] tracking-[-0.01em]">
+          <h1 className="font-brand text-[clamp(0.8rem,5.4cqw,2.4rem)] font-light uppercase leading-[1.4] tracking-[0.1em]">
             <span className="kx-rise"><span className="whitespace-nowrap">{heroTagline[0]}</span></span>
             <span className="kx-rise"><span className="whitespace-nowrap text-[#E7C77D]">{heroTagline[1]}</span></span>
           </h1>
-          <p className="kx-fade mt-8 rounded-[22px] border border-white/10 bg-white/[0.04] p-6 text-[17px] leading-[1.75] text-white/85 sm:p-7">
-            {heroText}
+          <span aria-hidden="true" className="kx-fade mt-5 block h-px w-28 bg-gradient-to-r from-[#E7C77D] to-transparent sm:w-36" />
+          <p className="kx-fade font-brand mt-7 rounded-[22px] border border-white/10 bg-white/[0.04] p-6 text-[16px] leading-[1.75] text-white/85 sm:p-7">
+            {heroText.map((part, i) => (typeof part === 'string'
+              ? <React.Fragment key={i}>{part}</React.Fragment>
+              : <strong key={i} className="font-medium text-[#E7C77D]">{part.strong}</strong>))}
           </p>
         </div>
 
@@ -127,15 +131,15 @@ function About() {
   return (
     <section id="about" className="relative isolate scroll-mt-20 overflow-hidden bg-[#0E2A1F] px-4 py-5 text-[#F3EEE2] sm:px-8 sm:py-16">
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_0%,rgba(231,199,125,0.16),transparent_60%),radial-gradient(ellipse_at_50%_110%,rgba(0,0,0,0.35),transparent_55%)]" />
-      <div className="font-palatino mx-auto max-w-4xl text-center">
+      <div className="font-brand mx-auto max-w-4xl text-center">
         <div className="flex items-center justify-center gap-4 sm:gap-6">
           <span aria-hidden="true" className="h-px w-12 bg-gradient-to-r from-transparent to-[#C9A55A] sm:w-24" />
-          <h2 className="font-palatino text-[1.55rem] font-bold tracking-[0.01em] text-white sm:text-[2.4rem]">About KENNIX</h2>
+          <h2 className="font-brand text-[1.55rem] font-bold tracking-[0.01em] text-white sm:text-[2.4rem]">About KENNIX</h2>
           <span aria-hidden="true" className="h-px w-12 bg-gradient-to-l from-transparent to-[#C9A55A] sm:w-24" />
         </div>
-        <div className="mt-4 space-y-2.5 text-left text-[14px] leading-[1.5] sm:mt-8 sm:space-y-4 sm:text-[17px] sm:leading-[1.65]">
+        <div className="mt-4 space-y-2.5 text-left text-[13px] leading-[1.45] sm:mt-8 sm:space-y-4 sm:text-[17px] sm:leading-[1.65]">
           {aboutParagraphs.map((parts, index) => (
-            <p key={index} className={index === 0 ? 'text-[1rem] leading-[1.45] text-white sm:text-[1.3rem] sm:leading-[1.5]' : 'text-[#F3EEE2]/85'}>
+            <p key={index} className={index === 0 ? 'text-[15px] leading-[1.4] text-white sm:text-[1.3rem] sm:leading-[1.5]' : 'text-[#F3EEE2]/85'}>
               {parts.map((part, i) => (typeof part === 'string'
                 ? <React.Fragment key={i}>{part}</React.Fragment>
                 : <strong key={i} className="font-bold text-[#E7C77D]">{part.strong}</strong>))}
@@ -199,16 +203,8 @@ export default function HomePage({
   setActivePage,
   openCircleModal,
   setSelectedProject,
-  initialSection = 'home',
 }) {
-  useEffect(() => {
-    const target = initialSection === 'home' ? null : document.getElementById(initialSection);
-    window.requestAnimationFrame(() => {
-      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      else window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-  }, [initialSection]);
-
+  // Scrolling to About or FAQs is App's navigate(), the one way every link changes page.
   return (
     <div className="relative">
       <Hero />

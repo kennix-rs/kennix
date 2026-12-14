@@ -106,7 +106,7 @@ export default function ProjectsPage({ setSelectedProject, openCircleModal }) {
                   </div>
 
                   <div className="pt-2 border-t border-slate-800 flex items-center justify-between">
-                    <span className="text-[10px] text-slate-400 font-mono uppercase tracking-wider">Portfolio</span>
+                    <span className="text-[10px] text-slate-400 uppercase tracking-wider">Portfolio</span>
                     <span className="text-xs font-bold text-amber-300">{prj.relationship}</span>
                   </div>
                 </div>

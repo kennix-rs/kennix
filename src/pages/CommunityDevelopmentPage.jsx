@@ -111,10 +111,10 @@ export default function CommunityDevelopmentPage({ openCircleModal, setActivePag
           <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="p-8 rounded-2xl glass-card border border-red-500/20 space-y-6">
             <div className="flex justify-between items-center border-b border-slate-800 pb-3">
               <h3 className="text-xl font-serif font-bold text-slate-300">Traditional Development</h3>
-              <span className="text-xs text-red-400 font-mono">Conventional Model</span>
+              <span className="text-xs text-red-400">Conventional Model</span>
             </div>
 
-            <div className="space-y-3 font-mono text-xs text-slate-400">
+            <div className="space-y-3 text-xs text-slate-400">
               <div className="p-3 rounded-xl bg-black/40 border border-slate-800">1. Acquire Land Speculatively</div>
               <div className="text-center text-slate-600">↓</div>
               <div className="p-3 rounded-xl bg-black/40 border border-slate-800">2. Fixed Architectural Plan</div>
@@ -131,10 +131,10 @@ export default function CommunityDevelopmentPage({ openCircleModal, setActivePag
           <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="p-8 rounded-2xl glass-gold border-2 border-amber-400 space-y-6 shadow-[0_0_40px_rgba(212,175,55,0.25)]">
             <div className="flex justify-between items-center border-b border-amber-500/30 pb-3">
               <h3 className="text-xl font-serif font-bold text-white">The KENNIX Way</h3>
-              <span className="text-xs text-amber-300 font-bold font-mono">People-First Model</span>
+              <span className="text-xs text-amber-300 font-bold">People-First Model</span>
             </div>
 
-            <div className="space-y-3 font-mono text-xs text-amber-200">
+            <div className="space-y-3 text-xs text-amber-200">
               <div className="p-3 rounded-xl bg-emerald-950/80 border border-amber-400/40 font-bold">1. People & Connections First</div>
               <div className="text-center text-amber-400">↓</div>
               <div className="p-3 rounded-xl bg-emerald-950/80 border border-amber-400/40 font-bold">2. Understand Collective Requirements</div>
@@ -171,7 +171,7 @@ export default function CommunityDevelopmentPage({ openCircleModal, setActivePag
                   </div>
                   <h3 className="text-lg font-serif font-bold text-white">{c.title}</h3>
                   <p className="text-xs text-slate-300 leading-relaxed">{c.desc}</p>
-                  <span className="inline-block text-[10px] text-emerald-400 font-mono uppercase bg-emerald-950 px-2 py-0.5 rounded border border-emerald-800">
+                  <span className="inline-block text-[10px] text-emerald-400 uppercase bg-emerald-950 px-2 py-0.5 rounded border border-emerald-800">
                     {c.tag}
                   </span>
                 </motion.div>
