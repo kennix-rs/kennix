@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowRight, CheckCircle2, MessageSquareText, X } from 'lucide-react';
+import { newEnquiryKey, submitEnquiry } from '../services/enquiryService';
 
 const services = [
   'Community Development',
@@ -22,6 +23,9 @@ export default function EnquiryModal({ isOpen, onClose }) {
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
+  // One key per filled-in form: a retry after a lost answer never makes a second lead.
+  const [enquiryKey, setEnquiryKey] = useState(newEnquiryKey);
+  const [honeypot, setHoneypot] = useState('');
 
   useEffect(() => {
     if (!isOpen) return undefined;
@@ -51,23 +55,10 @@ export default function EnquiryModal({ isOpen, onClose }) {
     setSubmitError('');
 
     try {
-      const response = await fetch('/', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams({
-          'form-name': 'enquiry',
-          ...form,
-        }).toString(),
-      });
-
-      if (!response.ok) {
-        throw new Error(`Enquiry submission failed with status ${response.status}`);
-      }
-
+      await submitEnquiry(form, { idempotencyKey: enquiryKey, honeypot });
       setSubmitted(true);
     } catch (error) {
-      console.error('Unable to submit enquiry', error);
-      setSubmitError('We could not send your enquiry. Please try again in a moment.');
+      setSubmitError(error.message);
     } finally {
       setIsSubmitting(false);
     }
@@ -78,6 +69,8 @@ export default function EnquiryModal({ isOpen, onClose }) {
     setIsSubmitting(false);
     setSubmitError('');
     setForm(initialForm);
+    setHoneypot('');
+    setEnquiryKey(newEnquiryKey());
     onClose();
   };
 
@@ -134,6 +127,20 @@ export default function EnquiryModal({ isOpen, onClose }) {
             </div>
           ) : (
             <form name="enquiry" onSubmit={handleSubmit} className="space-y-5">
+              {/* Honeypot: off screen and skipped by keyboard and screen readers, so only a bot fills it. */}
+              <div aria-hidden="true" className="absolute -left-[10000px] h-px w-px overflow-hidden">
+                <label>
+                  Website
+                  <input
+                    type="text"
+                    name="website"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={honeypot}
+                    onChange={(event) => setHoneypot(event.target.value)}
+                  />
+                </label>
+              </div>
               <div className="grid gap-4 sm:grid-cols-2">
                 <label className="block">
                   <span className="mb-1.5 block text-xs font-bold text-[#344A41]">1. Full Name <span className="text-[#A77B26]">*</span></span>
