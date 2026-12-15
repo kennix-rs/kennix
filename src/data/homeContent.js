@@ -1,11 +1,12 @@
 // Home page content, from "Kennix Website Design Final Outprint" (December 2026).
 
-// The KENNIX intro film. The final film is still being made: until it arrives the
-// community story film stands in. To swap it, change src and poster here.
+// The KENNIX intro film: the welcome from the Managing Director, Santosh Reddy (2 min 10 s,
+// 1080p, subtitles burned in; the original file, unchanged). The poster is its name card at 3.5 s,
+// because the film opens on black. /v2 still plays the older community story film.
 export const introVideo = {
-  src: '/kennix-hero-story.mp4',
-  poster: '/kennix-hero-story-poster.jpg',
-  label: 'KENNIX introduction film',
+  src: '/kennix-md-welcome.mp4',
+  poster: '/kennix-md-welcome-poster.jpg',
+  label: 'A welcome from Santosh Reddy, Managing Director of KENNIX',
 };
 
 // The tagline, always on two lines.
