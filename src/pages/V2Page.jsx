@@ -82,10 +82,10 @@ export default function V2Page({ openCircleModal }) {
     <div className="min-h-screen overflow-hidden bg-[#F4EFE5] text-[#10271F] selection:bg-[#C89C45] selection:text-[#10271F]">
       <header className="fixed inset-x-0 top-0 z-50 border-b border-[#173F32]/10 bg-[#F4EFE5]">
         <div className="mx-auto flex h-24 max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
-          <a href="#top" aria-label="KENNIX V2 home">
-            <KennixLogo size="sm" />
+          <a href="#top" aria-label="KENNIX V2 home" className="shrink-0">
+            <KennixLogo size="sm" tone="light" />
           </a>
-          <nav className="hidden items-center gap-8 lg:flex">
+          <nav className="hidden items-center gap-8 xl:flex">
             {[
               ['philosophy', 'Our idea'],
               ['circle', 'The Circle'],
@@ -107,12 +107,12 @@ export default function V2Page({ openCircleModal }) {
               Start a Circle <ArrowRight className="h-4 w-4" />
             </button>
           </div>
-          <button onClick={() => setMenuOpen(!menuOpen)} className="flex h-11 w-11 items-center justify-center rounded-full border border-[#173F32]/15 lg:hidden" aria-label="Toggle V2 navigation">
+          <button onClick={() => setMenuOpen(!menuOpen)} className="flex h-11 w-11 items-center justify-center rounded-full border border-[#173F32]/15 xl:hidden" aria-label="Toggle V2 navigation">
             {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
         {menuOpen && (
-          <div className="border-t border-[#173F32]/10 bg-[#F4EFE5] px-6 py-5 lg:hidden">
+          <div className="border-t border-[#173F32]/10 bg-[#F4EFE5] px-6 py-5 xl:hidden">
             {['philosophy', 'circle', 'services', 'projects', 'packages', 'quality'].map((id) => (
               <a key={id} href={id === 'packages' ? '/?page=packages' : `#${id}`} onClick={() => setMenuOpen(false)} className="block border-b border-[#173F32]/8 py-3 text-sm font-semibold capitalize">{id}</a>
             ))}
@@ -359,7 +359,7 @@ export default function V2Page({ openCircleModal }) {
       <footer className="px-5 py-12 sm:px-8 lg:px-12">
         <div className="mx-auto flex max-w-[1440px] flex-col gap-8 border-t border-[#173F32]/12 pt-10 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <KennixLogo size="md" />
+            <KennixLogo size="md" tone="light" />
             <p className="mt-4 max-w-md text-xs leading-6 text-[#5A6A64]">Connecting people, creating places together.</p>
           </div>
           <div className="flex gap-8 text-[10px] font-bold uppercase tracking-[0.16em] text-[#52635D]">

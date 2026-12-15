@@ -86,7 +86,7 @@ export default function ArchitectureDesignPage({ setActivePage }) {
           Our Design Journey
         </h2>
 
-        <div className="flex flex-wrap items-center justify-center gap-2 text-xs font-mono text-amber-300">
+        <div className="flex flex-wrap items-center justify-center gap-2 text-xs text-amber-300">
           {['Understand', 'Imagine', 'Plan', 'Design', 'Engineer', 'Coordinate', 'Document', 'Build'].map((st, i) => (
             <React.Fragment key={i}>
               <span className="p-3 rounded-xl bg-emerald-950 border border-amber-400/30 text-white font-bold">{st}</span>

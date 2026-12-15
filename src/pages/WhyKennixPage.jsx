@@ -1,69 +1,128 @@
 import React from 'react';
-import { ShieldCheck, Users } from 'lucide-react';
+import { Users } from 'lucide-react';
+
+// The ten reasons, each with a photo (feedback 13 Dec 2026: picture cards instead of text only).
+const reasons = [
+  {
+    label: 'A People-First Approach',
+    title: 'People Before Properties',
+    text: 'We begin with people, their relationships and aspirations, before planning their homes.',
+    image: '/films/kx-individual-homes.jpg',
+    alt: 'A KENNIX consultant walking a family through their new home',
+  },
+  {
+    label: 'The KENNIX Circle',
+    title: 'Your People. Your Circle.',
+    text: 'Build together with family, friends and communities. Together when you want. Independent when you need.',
+    image: '/films/kx-friends.jpg',
+    alt: 'Friends planning to live close to each other',
+  },
+  {
+    label: 'Built Around Real Requirements',
+    title: 'Your Vision. Your Home.',
+    text: 'Personalized layouts, amenities and living spaces designed around your actual needs and lifestyle.',
+    image: '/workflow/workflow-1-connect-consult.jpg',
+    alt: 'A KENNIX expert going through house plans with a couple',
+  },
+  {
+    label: 'One Connected Development Journey',
+    title: 'From Land to Lifestyle',
+    text: 'Build on your own land or let us help source it. From planning to construction, interiors and handover — one coordinated journey.',
+    image: '/workflow/workflow-2-land-feasibility.jpg',
+    alt: 'A surveyor checking a plot of land',
+  },
+  {
+    label: 'Quality You Can See',
+    title: 'Quality Beyond Promises',
+    text: 'Stage-wise material testing, engineer verification and photographic records make quality visible throughout construction.',
+    image: '/workflow/workflow-5-build-monitor.jpg',
+    alt: 'An engineer inspecting a house under construction',
+  },
+  {
+    label: 'Transparency Through the Journey',
+    title: 'Clarity at Every Step',
+    text: 'Stay informed through construction progress, milestone approvals, site updates and document verification.',
+    image: '/films/kx-communities.jpg',
+    alt: 'A KENNIX consultant explaining a project model to a couple',
+  },
+  {
+    label: 'Design + Engineering + Execution',
+    title: 'Designed to Be Built Right',
+    text: 'Connecting architectural vision, structural safety and MEP planning before construction begins.',
+    image: '/project-habsiguda-uppal.jpg',
+    position: 'center 35%',
+    alt: 'A KENNIX residential building in Habsiguda, Hyderabad',
+  },
+  {
+    label: 'Homes Beyond Four Walls',
+    title: 'More Than Just a Home',
+    text: "Enjoy independent living alongside thoughtfully planned shared spaces, children's areas and senior-friendly amenities.",
+    image: '/project-proposed-villa-community.jpg',
+    alt: 'A villa community with a pool, courts and gardens',
+  },
+  {
+    label: 'Technology Supported Journey',
+    title: 'Smarter at Every Stage',
+    text: 'From digital project dashboards to smart-home integration, technology simplifies construction and everyday living.',
+    image: '/workflow/workflow-3-design-personalize.jpg',
+    alt: 'A home design on a laptop next to its floor plan',
+  },
+  {
+    label: 'Community & Belonging',
+    title: 'Built for Belonging',
+    text: 'Where friends become neighbours, families live closer and generations stay connected.',
+    image: '/kx-dusk-community.jpg',
+    alt: 'Families together in a community garden at dusk',
+  },
+];
 
 export default function WhyKennixPage({ openCircleModal }) {
-  const points = [
-    { num: '01', title: 'A People-First Approach', text: 'Traditional development starts with land and speculative units. KENNIX begins with people, understanding their relationships and requirements before planning.' },
-    { num: '02', title: 'The KENNIX Circle', text: 'Families, friends, and community groups can bring their collective requirements together. "Together when you want. Independent when you need."' },
-    { num: '03', title: 'Built Around Real Requirements', text: 'Not one generic plan for everyone. We design configurations, amenities, and spaces around what your group actually needs.' },
-    { num: '04', title: 'One Connected Development Journey', text: 'No need to separately manage architects, structural engineers, contractors, and interior designers. KENNIX brings everything into one ecosystem.' },
-    { num: '05', title: 'Quality You Can See', text: 'Quality shouldn\'t only be promised. It should be visible through stage-wise material tests, engineer verifications, and photo feeds.' },
-    { num: '06', title: 'Transparency Through the Journey', text: 'Know what\'s happening with construction progress, milestone approvals, site updates, and document verification.' },
-    { num: '07', title: 'Design + Engineering + Execution', text: 'Connecting architectural vision directly with structural safety and MEP execution long before breaking ground.' },
-    { num: '08', title: 'Homes Beyond Four Walls', text: 'Balancing private independent living with lush shared open spaces, children\'s areas, and senior wellness amenities.' },
-    { num: '09', title: 'Technology Supported Journey', text: 'From client dashboard updates to smart-home device integration, technology makes living convenient.' },
-    { num: '10', title: 'Community & Belonging', text: 'We are creating places people belong to—where parents live minutes away and friends become neighbours.' }
-  ];
-
   return (
-    <div className="relative min-h-screen pt-20">
-      <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto text-center space-y-6 border-b border-emerald-950/60">
-        <span className="text-xs font-bold text-amber-400 tracking-widest uppercase bg-amber-500/10 px-3 py-1 rounded-full border border-amber-500/20">
-          WHY KENNIX?
-        </span>
-        <h1 className="text-4xl sm:text-6xl font-serif font-bold text-theme-heading leading-tight">
-          Because Better Places <br />
-          <span className="text-gold-gradient">Start With People.</span>
-        </h1>
-        <p className="text-base sm:text-lg text-theme-body max-w-3xl mx-auto leading-relaxed">
-          Most developments begin with land, buildings and inventory. <strong className="text-theme-heading">KENNIX begins with people.</strong> We understand who wants to live there, how they want to live and what they need.
-        </p>
-      </section>
+    <div className="relative min-h-screen bg-[#070A09] px-4 pb-20 pt-28 sm:px-6 sm:pt-32 lg:px-8">
+      <section aria-labelledby="why-kennix-title" className="mx-auto max-w-5xl rounded-[28px] border border-white/10 bg-[#0D0F0E] px-4 py-10 sm:px-8 sm:py-12">
+        <header className="text-center">
+          <h1 id="why-kennix-title" className="text-[2rem] font-semibold text-white sm:text-[2.6rem]">
+            Why <span className="text-[#E7C77D]">KENNIX?</span>
+          </h1>
+          <p className="mt-3 text-[15px] text-white/75 sm:text-base">
+            More Than Construction. Creating Places Where People Belong.
+          </p>
+        </header>
 
-      <section className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-b border-amber-500/10">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {points.map((pt, i) => (
-            <div key={i} className="p-6 rounded-2xl glass-card border border-emerald-500/20 glass-card-hover space-y-3">
-              <div className="text-2xl font-serif font-bold text-amber-400">{pt.num}</div>
-              <h3 className="text-xl font-serif font-bold text-theme-heading">{pt.title}</h3>
-              <p className="text-sm text-theme-body leading-relaxed">{pt.text}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+        <ol className="mt-9 grid gap-4 sm:mt-10 md:grid-cols-2 md:gap-5">
+          {reasons.map((reason, index) => {
+            const number = String(index + 1).padStart(2, '0');
+            return (
+              <li key={reason.title} className="group overflow-hidden rounded-2xl border border-white/10 bg-[#151816] transition-colors duration-300 hover:border-[#E7C77D]/40">
+                <div className="aspect-[16/9] overflow-hidden bg-black">
+                  <img
+                    src={reason.image}
+                    alt={reason.alt}
+                    loading={index < 2 ? 'eager' : 'lazy'}
+                    decoding="async"
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                    style={reason.position ? { objectPosition: reason.position } : undefined}
+                  />
+                </div>
+                <div className="px-5 pb-6 pt-4">
+                  <p className="text-[12px] font-semibold tracking-[0.02em] text-[#C9A45C]">
+                    {number} — {reason.label}
+                  </p>
+                  <h2 className="mt-1.5 text-[1.25rem] font-semibold leading-snug text-[#E7C77D]">{reason.title}</h2>
+                  <p className="mt-2 text-[14px] leading-relaxed text-white/75">{reason.text}</p>
+                </div>
+              </li>
+            );
+          })}
+        </ol>
 
-      <section className="py-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto text-center space-y-6 border-b border-amber-500/10">
-        <ShieldCheck className="w-10 h-10 text-amber-500 mx-auto" />
-        <p className="text-xs font-bold text-amber-500 tracking-widest uppercase">Quality Assurance</p>
-        <h2 className="text-3xl sm:text-4xl font-serif font-bold text-theme-heading">
-          Quality You Can See. <span className="text-gold-gradient">Verified at Every Stage.</span>
-        </h2>
-        <p className="text-base text-theme-body max-w-3xl mx-auto">
-          For applicable KENNIX-managed developments, important construction stages and quality checks are documented to give you total visibility.
-        </p>
-      </section>
-
-      <section className="py-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto text-center space-y-6">
-        <h2 className="text-3xl font-serif font-bold text-theme-heading">Connecting People, Creating Places Together.</h2>
-        <div className="flex justify-center space-x-4">
-          <button
-            onClick={openCircleModal}
-            className="px-8 py-3.5 rounded-full bg-amber-400 text-slate-950 font-bold text-xs uppercase tracking-wider hover:bg-amber-300 transition-all flex items-center space-x-2"
-          >
-            <Users className="w-4 h-4" />
-            <span>CREATE YOUR CIRCLE</span>
+        <footer className="mt-10 border-t border-[#E7C77D]/40 pt-7 text-center">
+          <p className="text-[1.05rem] font-semibold text-[#E7C77D] sm:text-lg">Connecting People, Creating Places Together.</p>
+          <button type="button" onClick={openCircleModal} className="kx-btn kx-btn-gold mx-auto mt-6">
+            <Users className="h-4 w-4" />
+            Create Your Circle
           </button>
-        </div>
+        </footer>
       </section>
     </div>
   );

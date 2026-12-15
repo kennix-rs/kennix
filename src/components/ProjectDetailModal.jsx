@@ -68,19 +68,19 @@ export default function ProjectDetailModal({ project, isOpen, onClose, openCircl
           
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 p-4 rounded-xl glass-emerald border border-emerald-500/30">
             <div>
-              <span className="text-[11px] text-slate-400 uppercase font-mono block">Status</span>
+              <span className="text-[11px] text-slate-400 uppercase block">Status</span>
               <span className="text-xl font-bold font-serif text-amber-300">{project.stage}</span>
             </div>
             <div>
-              <span className="text-[11px] text-slate-400 uppercase font-mono block">Project Type</span>
+              <span className="text-[11px] text-slate-400 uppercase block">Project Type</span>
               <span className="text-sm font-semibold text-white">{project.type}</span>
             </div>
             <div>
-              <span className="text-[11px] text-slate-400 uppercase font-mono block">Scope</span>
+              <span className="text-[11px] text-slate-400 uppercase block">Scope</span>
               <span className="text-sm font-semibold text-emerald-400">{project.scope}</span>
             </div>
             <div>
-              <span className="text-[11px] text-slate-400 uppercase font-mono block">Portfolio</span>
+              <span className="text-[11px] text-slate-400 uppercase block">Portfolio</span>
               <span className="text-sm font-semibold text-amber-300">{project.relationship}</span>
             </div>
           </div>
