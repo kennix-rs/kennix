@@ -113,10 +113,11 @@ function Hero() {
               type="button"
               onClick={toggleSound}
               aria-label={muted ? 'Turn the sound on' : 'Mute the film'}
-              className="inline-flex h-10 items-center gap-2 rounded-full border border-white/25 bg-black/50 px-4 text-sm backdrop-blur-md transition-colors hover:border-[#E7C77D]"
+              className="inline-flex h-10 w-10 items-center justify-center gap-2 rounded-full border border-white/25 bg-black/50 text-sm backdrop-blur-md transition-colors hover:border-[#E7C77D] sm:w-auto sm:px-4"
             >
               {muted ? <Volume2 className="h-4 w-4 text-[#E7C77D]" /> : <VolumeX className="h-4 w-4 text-[#E7C77D]" />}
-              {muted ? 'Sound on' : 'Mute'}
+              {/* Icon only on phones, so the buttons stay in the corner, clear of the speaker's face. */}
+              <span className="hidden sm:inline">{muted ? 'Sound on' : 'Mute'}</span>
             </button>
           </div>
         </div>
